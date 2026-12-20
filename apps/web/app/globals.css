@@ -1,0 +1,110 @@
+/* Fonts are bundled locally (@fontsource-variable, OFL-1.1) and imported in app/layout.tsx. No remote font requests. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Material 3 colour tokens from the Stitch export, as RGB channels so Tailwind opacity modifiers work. */
+:root {
+  --color-primary: 70 72 212;               /* #4648d4 */
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 96 99 238;     /* #6063ee */
+  --color-on-primary-container: 255 251 255;
+  --color-primary-fixed: 225 224 255;
+  --color-primary-fixed-dim: 192 193 255;
+  --color-on-primary-fixed: 7 0 108;
+  --color-on-primary-fixed-variant: 47 46 190;
+  --color-secondary: 113 42 226;            /* #712ae2 */
+  --color-on-secondary: 255 255 255;
+  --color-secondary-container: 138 76 252;
+  --color-on-secondary-container: 255 251 255;
+  --color-secondary-fixed: 234 221 255;
+  --color-tertiary: 75 65 225;
+  --color-on-tertiary: 255 255 255;
+  --color-tertiary-container: 100 94 251;
+  --color-on-tertiary-container: 255 251 255;
+  --color-error: 186 26 26;
+  --color-on-error: 255 255 255;
+  --color-error-container: 255 218 214;
+  --color-on-error-container: 147 0 10;
+  --color-surface: 250 248 255;             /* #faf8ff */
+  --color-on-surface: 19 27 46;             /* #131b2e */
+  --color-surface-variant: 218 226 253;
+  --color-on-surface-variant: 70 69 84;     /* #464554 */
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-container-low: 242 243 255;
+  --color-surface-container: 234 237 255;
+  --color-surface-container-high: 226 231 255;
+  --color-surface-container-highest: 218 226 253;
+  --color-surface-dim: 210 217 244;
+  --color-surface-bright: 250 248 255;
+  --color-surface-tint: 73 75 214;
+  --color-background: 250 248 255;
+  --color-on-background: 19 27 46;
+  --color-outline: 118 117 134;
+  --color-outline-variant: 199 196 215;
+  --color-inverse-surface: 40 48 68;
+  --color-inverse-on-surface: 238 240 255;
+  --color-inverse-primary: 192 193 255;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-surface text-on-surface font-body-md text-body-md antialiased;
+    font-feature-settings: 'cv02' 1, 'cv03' 1;
+  }
+  h1, h2, h3, h4 { @apply font-headline-md; }
+  :focus-visible { @apply outline-none ring-2 ring-primary/60 ring-offset-2 ring-offset-surface; }
+}
+
+@layer components {
+  /* Form controls */
+  .input {
+    @apply w-full rounded-lg border border-transparent bg-surface-container-low px-3.5 py-2.5 font-body-md text-body-md text-on-surface
+      placeholder:text-on-surface-variant/60 outline-none transition-colors
+      focus:border-primary/40 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/30
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .label { @apply mb-1.5 block font-label-md text-label-md text-on-surface; }
+  .hint { @apply mt-1 font-body-sm text-body-sm text-on-surface-variant; }
+
+  /* Buttons (React <Button> wraps these) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-gradient-to-br from-primary-container to-primary px-4 py-2
+      font-label-lg text-label-lg font-semibold text-on-primary shadow-sm transition-all
+      hover:shadow-glow disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-sm;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-outline-variant/70 bg-surface-container-lowest px-4 py-2
+      font-label-lg text-label-lg text-on-surface shadow-card transition-colors hover:bg-surface-container-low
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 font-label-lg text-label-lg text-on-surface-variant
+      transition-colors hover:bg-surface-container-low hover:text-on-surface disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-red-500/25 bg-red-500/[0.08] px-4 py-2
+      font-label-lg text-label-lg text-red-600 transition-colors hover:bg-red-500/[0.12] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Surfaces */
+  .card { @apply rounded-xl bg-surface-container-lowest p-space-lg shadow-card ring-1 ring-outline-variant/40; }
+  .tile { @apply rounded-xl bg-surface-container-low p-space-md; }
+  .eyebrow { @apply font-label-sm text-label-sm uppercase text-primary; }
+  .kicker { @apply font-label-sm text-label-sm uppercase text-on-surface-variant; }
+
+  /* Segmented control */
+  .segmented { @apply inline-flex items-center gap-1 rounded-[10px] bg-surface-container-low p-1; }
+  .segment { @apply rounded-lg px-3.5 py-1.5 font-label-md text-label-md text-on-surface-variant transition-colors hover:text-on-surface; }
+  .segment-active { @apply bg-surface-container-lowest text-on-surface shadow-card; }
+
+  /* Tables */
+  .table { @apply w-full text-left; }
+  .table th { @apply bg-surface-container-low/70 px-4 py-3 font-label-sm text-label-sm uppercase text-on-surface-variant; }
+  .table td { @apply border-t border-outline-variant/40 px-4 py-3.5 font-body-sm text-body-sm; }
+
+  /* Chat bubbles (DESIGN.md "Chat Simulation Bubbles") */
+  .bubble-customer { @apply rounded-2xl rounded-bl-[4px] border border-slate-200 bg-slate-100 px-4 py-3 text-slate-900; }
+  .bubble-ai { @apply rounded-2xl rounded-br-[4px] border border-violet-600/25 bg-gradient-to-b from-white to-violet-50 px-4 py-3 text-slate-900 shadow-[0_2px_8px_rgba(124,58,237,0.06)]; }
+}

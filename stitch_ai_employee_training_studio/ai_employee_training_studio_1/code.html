@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-container":"#fffbff","primary-fixed-dim":"#c0c1ff","surface-dim":"#d2d9f4","inverse-primary":"#c0c1ff","on-background":"#131b2e","on-primary":"#ffffff","primary":"#4648d4","secondary-container":"#8a4cfc","primary-container":"#6063ee","on-surface-variant":"#464554","surface-container-high":"#e2e7ff","secondary-fixed-dim":"#d2bbff","tertiary-container":"#645efb","on-error":"#ffffff","on-primary-fixed-variant":"#2f2ebe","surface-container":"#eaedff","surface-container-lowest":"#ffffff","surface-tint":"#494bd6","secondary":"#712ae2","on-error-container":"#93000a","background":"#faf8ff","on-primary-container":"#fffbff","on-secondary":"#ffffff","surface-container-highest":"#dae2fd","surface":"#faf8ff","on-secondary-fixed-variant":"#5a00c6","surface-container-low":"#f2f3ff","on-tertiary":"#ffffff","surface-bright":"#faf8ff","on-primary-fixed":"#07006c","on-tertiary-fixed":"#0f0069","tertiary":"#4b41e1","surface-variant":"#dae2fd","primary-fixed":"#e1e0ff","error":"#ba1a1a","outline-variant":"#c7c4d7","inverse-on-surface":"#eef0ff","secondary-fixed":"#eaddff","on-surface":"#131b2e","outline":"#767586","tertiary-fixed":"#e2dfff","on-secondary-container":"#fffbff","inverse-surface":"#283044","tertiary-fixed-dim":"#c3c0ff","error-container":"#ffdad6","on-tertiary-fixed-variant":"#3323cc","on-secondary-fixed":"#25005a"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","space-xl":"2.5rem","space-lg":"1.5rem","margin":"2rem","space-xs":"0.25rem","space-md":"1rem","gutter":"1.5rem"},fontFamily:{"code-sm":["Inter"],"label-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Inter"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"]},fontSize:{"code-sm":["12px",{lineHeight:"16px",letterSpacing:"0em",fontWeight:"500"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.025em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"-0.005em",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"500"}],"headline-md":["22px",{lineHeight:"28px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-secondary via-primary to-primary-container flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[20px]">hub</span></div><div class="flex items-center gap-2"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">RayneOps</span><span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm tracking-wide uppercase font-semibold">Comm</span></div></div></div><div class="px-space-md pt-space-md pb-space-xs"><span class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider">Autonomous Suite</span></div><nav class="flex flex-col gap-1 px-space-md" data-active-classes="bg-primary text-on-primary font-semibold shadow-sm"><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="inbox" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">inbox</span><span>Inbox</span></div><span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">18</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="ai-employee" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">smart_toy</span><span>AI Employee</span></div><span class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>Active</span></a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="knowledge-base" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Knowledge Base</span></div></a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="broadcasts-campaigns" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">campaign</span><span>Broadcasts &amp; Campaigns</span></div></a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="analytics" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">insights</span><span>Analytics</span></div></a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="settings" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">tune</span><span>Settings</span></div></a></nav></div><div class="p-space-md flex flex-col gap-3"><div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2 shadow-sm"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Cluster Status</span><span class="w-2 h-2 rounded-full bg-primary"></span></div><div class="flex items-center justify-between font-label-md text-label-md"><span class="text-on-surface-variant">RayneOps-Comm-v4</span><span class="font-code-sm text-code-sm text-primary font-semibold">99.98%</span></div><div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden"><div class="bg-primary h-full w-[94%]"></div></div></div><div class="flex items-center justify-between px-space-sm py-1 text-on-surface-variant font-label-sm text-label-sm"><span>v2.14.0-enterprise</span><a class="text-primary hover:underline" href="#">Telemetry</a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="relative w-full max-w-md"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full pl-9 pr-14 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm outline-none focus:bg-surface-container transition-colors" placeholder="Search channels, prompts, audit logs..." type="text"/><div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-code-sm text-code-sm"><span>⌘</span><span>K</span></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center p-1 rounded-xl bg-surface-container-low shadow-sm"><div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container-lowest shadow-sm"><span class="w-2 h-2 rounded-full bg-secondary-container"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold">Mock Mode</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 text-outline hover:text-on-surface cursor-pointer transition-colors"><span class="material-symbols-outlined text-[15px]">memory</span><span class="font-label-sm text-label-sm font-medium">NVIDIA Connected</span></div></div><div class="h-6 w-px bg-surface-container-highest"></div><a class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span></a><a class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">help_outline</span></a><div class="h-6 w-px bg-surface-container-highest"></div><div class="flex items-center gap-3 pl-1"><div class="flex flex-col text-right leading-none"><span class="font-label-md text-label-md text-on-surface font-semibold">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline mt-0.5">Ops Director • Rayne Solar</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-space-lg py-space-lg"><div class="flex flex-col w-full pb-space-xl">
+<!-- Sub-Header & Global Status Ribbon -->
+<div class="flex flex-col gap-space-md mb-space-lg">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">AI Employee</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm tracking-wide uppercase font-semibold">Studio v4.2</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-code-sm text-code-sm font-semibold">llama3-70b-instruct</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Teach your assistant how your business works, calibrate voice vectors, and govern communication boundaries.</p>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container-low shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary-container"></span>
+</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface uppercase tracking-wider">Mock Sandbox Active</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">memory</span>
+<span class="font-label-sm text-label-sm font-medium">NVIDIA NIM Connected</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Test AI</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-primary via-primary-container to-secondary text-on-primary font-label-lg text-label-lg shadow-md hover:shadow-lg transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Save Changes</span>
+</button>
+</div>
+</div>
+<!-- Sandboxed Alert Banner -->
+<div class="p-3.5 px-space-md rounded-xl bg-surface-container flex items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">shield_with_heart</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Test Sandbox Active</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AI responses are fully quarantined and will not dispatch to live customer channels until Bounded Autonomy is explicitly authenticated.</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest text-secondary font-label-sm text-label-sm font-semibold tracking-wide uppercase shadow-sm flex-shrink-0">Zero Customer Impact</span>
+</div>
+<!-- Segmented Tab Navigation -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-1.5 rounded-xl shadow-sm">
+<nav class="flex items-center gap-1 overflow-x-auto">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg shadow-sm transition-all">
+<span class="material-symbols-outlined text-[18px] text-primary">space_dashboard</span>
+<span>Overview</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+<span>Business Knowledge</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">6 Domains</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>Personality</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+<span>Response Rules</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">12</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Training History</span>
+</button>
+</nav>
+<div class="flex items-center gap-2 px-3 py-1 text-on-surface-variant font-label-sm text-label-sm hidden md:flex">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span>Autosynced: 12s ago</span>
+</div>
+</div>
+</div>
+<!-- Main Split Architecture -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Studio, Knowledge & Calibration Workspace (7 of 12 cols, ~58-60%) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg min-w-0">
+<!-- SECTION 1: Assistant Identity & Parameter Matrix -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-4">
+<!-- Non-humanoid Geometric Glyph -->
+<div class="relative w-14 h-14 rounded-2xl bg-gradient-to-tr from-primary via-tertiary to-secondary-container p-0.5 shadow-md flex items-center justify-center">
+<div class="w-full h-full bg-surface-container-lowest rounded-[14px] flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center relative">
+<div class="w-5 h-5 rounded-full bg-primary-fixed flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Rayne Solar Concierge</span>
+<button class="text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tier-1 Commercial &amp; Residential Solar Inbound Specialist</span>
+</div>
+</div>
+<!-- Truthful State Badge with Selector styling -->
+<div class="flex items-center gap-1.5 p-1 rounded-xl bg-surface-container shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container ml-2"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold pr-1">Mock Testing</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</div>
+</div>
+<!-- 6-Grid Core Operational Parameters -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-space-sm pt-2">
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Business Unit</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Rayne Solar &amp; Power</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Preferred Language</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">EN (US) + Auto ES</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Tone Profile</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Professional &amp; Helpful</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Active Channels</span>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface font-semibold truncate">
+<span class="text-primary material-symbols-outlined text-[14px]">chat</span> WhatsApp, Web
+            </div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Automation Mode</span>
+<div class="flex items-center gap-1 font-label-md text-label-md text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">verified_user</span> Draft Only (Safe)
+            </div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Inference Target</span>
+<span class="font-code-sm text-code-sm text-primary font-semibold truncate">NV-llama3-70b-v2</span>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Business Knowledge Hub -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">What Your AI Knows</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">6 Domains Grounded</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">filter_list</span>
+<input class="pl-8 pr-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm outline-none w-36 focus:w-44 transition-all" placeholder="Filter domains..." type="text"/>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:opacity-95 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Knowledge</span>
+</button>
+</div>
+</div>
+<!-- 6 Domain Cards in 2-Column Subgrid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<!-- Card 1 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col justify-between gap-2.5 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block leading-tight">Products &amp; Services</span>
+<span class="font-body-sm text-body-sm text-outline">14 items cataloged • 2h ago</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Edit</button>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant truncate">Tier 1 PV Modules, LiFePO4 Inverters, Smart Hubs</p>
+</div>
+<!-- Card 2 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col justify-between gap-2.5 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block leading-tight">Pricing Guidelines</span>
+<span class="font-body-sm text-body-sm text-outline">6 bounds • Strict range only • 1d ago</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Edit</button>
+</div>
+<p class="font-code-sm text-code-sm text-error font-medium truncate">Strict: Prohibits direct quote issuance in chat</p>
+</div>
+<!-- Card 3 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col justify-between gap-2.5 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">help_center</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block leading-tight">Frequently Asked Questions</span>
+<span class="font-body-sm text-body-sm text-outline">28 verified pairs • 3d ago</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Edit</button>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant truncate">Net metering, maintenance schedules, federal ITC</p>
+</div>
+<!-- Card 4 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col justify-between gap-2.5 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block leading-tight">Policies &amp; Warranties</span>
+<span class="font-body-sm text-body-sm text-outline">9 clauses • 1w ago</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Edit</button>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant truncate">25-yr linear power warranty, workmanship guarantee</p>
+</div>
+<!-- Card 5 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col justify-between gap-2.5 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block leading-tight">Operating Hours</span>
+<span class="font-body-sm text-body-sm text-outline">Mon–Fri 8–6, Sat 9–2 • Synced</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Edit</button>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant truncate">On-call emergency triage dispatch protocol active</p>
+</div>
+<!-- Card 6 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col justify-between gap-2.5 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">pin_drop</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block leading-tight">Coverage &amp; Regions</span>
+<span class="font-body-sm text-body-sm text-outline">12 Postal Zones • Verified</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Edit</button>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant truncate">Cape Metro, Western Basin &amp; Coastal Corridor</p>
+</div>
+</div>
+<!-- Ingestion & Dropzone Area -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">cloud_upload</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Drop technical manuals or rate cards (PDF, DOCX, TXT up to 25MB)</span>
+<span class="font-body-sm text-body-sm text-outline">Auto-chunked &amp; vectorized via NV-Embed-QA-4 • Deep Table Parsing in Preview</span>
+</div>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-colors flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">language</span>
+<span>Extract URL</span>
+</button>
+</div>
+</div>
+<!-- SECTION 3: Conversational Training & Rule Synthesis -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Interactive Conversational Training</h2>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold tracking-wide uppercase">Coaching Active</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Session #TRN-882</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Coach your assistant through realistic dialogues — teach it complex edge cases and review proposed rules before committing them into persistent memory.</p>
+<!-- Simulated Dialogue Stream -->
+<div class="flex flex-col gap-3 p-4 rounded-xl bg-surface-container-low">
+<!-- AI Turn -->
+<div class="flex items-start gap-3 max-w-[85%]">
+<div class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+</div>
+<div class="p-3 rounded-2xl rounded-tl-sm bg-surface-container-lowest text-on-surface shadow-sm">
+<p class="font-body-md text-body-md">Let's refine our pricing conversations. What exact guidance should I provide when a prospective homeowner asks for a direct quotation in chat?</p>
+<span class="font-label-sm text-label-sm text-outline block mt-1">Rayne Solar Concierge • 11:42 AM</span>
+</div>
+</div>
+<!-- Human Turn (Marcus Vance) -->
+<div class="flex items-start justify-end gap-3 max-w-[85%] self-end">
+<div class="p-3 rounded-2xl rounded-tr-sm bg-primary text-on-primary shadow-sm text-right">
+<p class="font-body-md text-body-md text-left">Ask what system size they need (in kW or kVA) and their installation location. Don't give a fixed price without an official site assessment.</p>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim block mt-1">Marcus Vance (Ops Director) • 11:43 AM</span>
+</div>
+<div class="w-7 h-7 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+</div>
+<!-- AI Synthesis Turn -->
+<div class="flex items-start gap-3 max-w-[85%]">
+<div class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+</div>
+<div class="p-3 rounded-2xl rounded-tl-sm bg-surface-container-lowest text-on-surface shadow-sm">
+<p class="font-body-md text-body-md">Understood Marcus. I've synthesized this requirement into an actionable operational rule. Please review the rule card below to commit it into persistent memory.</p>
+<span class="font-label-sm text-label-sm text-outline block mt-1">Rayne Solar Concierge • 11:43 AM</span>
+</div>
+</div>
+<!-- Proposed Structured Knowledge Card -->
+<div class="mt-2 p-4 rounded-xl bg-surface-container-lowest shadow-md flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider">Proposed Response Rule (Pending Approval)</span>
+</div>
+<span class="font-code-sm text-code-sm text-primary font-semibold">RULE-QTE-04</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low font-code-sm text-code-sm text-on-surface leading-relaxed">
+<span class="font-bold text-primary">WHEN</span> asked for pricing or direct quotes:<br/>
+<span class="font-bold text-secondary">DO:</span> Request desired system capacity (kW/kVA) &amp; regional postal code.<br/>
+<span class="font-bold text-error">GUARD:</span> Strictly prohibit fixed price declarations prior to certified engineering site survey.
+            </div>
+<div class="flex items-center gap-2 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Complies with Regional Fair Quote standards &amp; Company Policy Section 4.2</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-outline italic">Owner confirmation is required before committing into memory.</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-colors">Discard</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors">Edit Rule</button>
+<button class="px-4 py-1.5 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md shadow-sm hover:opacity-95 transition-opacity">Approve &amp; Commit</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Conversational Input Field -->
+<div class="flex items-center gap-2">
+<input class="flex-1 px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm outline-none focus:bg-surface-container transition-colors" placeholder="Type instructions or edge cases to train your assistant..." type="text"/>
+<button class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:opacity-95 transition-opacity flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+<span>Teach AI</span>
+</button>
+</div>
+</div>
+<!-- SECTION 4: Voice, Personality & Guardrails -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Voice &amp; Communication Style</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Tone Selector -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Tone of Voice</label>
+<div class="p-1 rounded-xl bg-surface-container-low flex items-center gap-1">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm font-semibold text-center">Professional</button>
+<button class="flex-1 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md text-center">Friendly</button>
+<button class="flex-1 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md text-center">Casual</button>
+<button class="flex-1 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md text-center">Custom</button>
+</div>
+</div>
+<!-- Response Length -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Response Length Envelope</label>
+<div class="p-1 rounded-xl bg-surface-container-low flex items-center gap-1">
+<button class="flex-1 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md text-center">Concise</button>
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm font-semibold text-center">Balanced (Default)</button>
+<button class="flex-1 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md text-center">Detailed</button>
+</div>
+</div>
+</div>
+<!-- Greeting Style Prompt -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Inbound Greeting Directive</label>
+<div class="p-3 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm">
+            Warm professional welcome referencing Rayne Solar &amp; Power. Immediately inquire how we can assist their residential or commercial clean energy goals today.
+          </div>
+</div>
+<!-- Supervised Signature Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold">System Outbound Signature</label>
+<div class="p-3 rounded-xl bg-surface-container-low text-outline font-code-sm text-code-sm">
+            — Rayne Solar Automated Assistant (Supervised by Cape Operations Team)
+          </div>
+</div>
+<!-- Hallucination Guardrail & Prohibited Claims -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Strict Prohibited Phrases &amp; Claims</label>
+<span class="font-label-sm text-label-sm text-error font-medium">Automatic dispatch block on trigger</span>
+</div>
+<div class="flex flex-wrap gap-2 p-3 rounded-xl bg-surface-container-low">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm">
+<span>"100% Free Power"</span>
+<span class="material-symbols-outlined text-[14px] text-outline hover:text-error cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm">
+<span>"Guaranteed 0 Bill"</span>
+<span class="material-symbols-outlined text-[14px] text-outline hover:text-error cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm">
+<span>"Instant approval without credit check"</span>
+<span class="material-symbols-outlined text-[14px] text-outline hover:text-error cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm">
+<span>"Immediate same-day install"</span>
+<span class="material-symbols-outlined text-[14px] text-outline hover:text-error cursor-pointer">close</span>
+</span>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-lowest transition-colors">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add restricted term...</span>
+</button>
+</div>
+</div>
+</div>
+<!-- SECTION 5: Autonomy Modes & Strict Safety Toggles -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Autonomy Mode &amp; Safety Controls</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">Safety Enforced</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline">Tier 3 Air-Gapped</span>
+</div>
+<!-- 3 Mode Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Mode 1: Draft Only (Selected) -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col justify-between gap-3 shadow-sm relative">
+<div class="flex items-start justify-between">
+<span class="w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm font-semibold shadow-sm">Recommended</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-bold block mb-1">Draft Only</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">AI synthesizes drafts; a human operator reviews and approves every outgoing turn.</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Current Active Mode</span>
+</div>
+<!-- Mode 2: Supervised -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between gap-3 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<span class="w-4 h-4 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-outline">50 tests required</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold block mb-1">Supervised</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Routine FAQs sent automatically. Sensitive inquiries require operator authorization.</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Eligible in 36 tests</span>
+</div>
+<!-- Mode 3: Bounded Autonomy (Locked) -->
+<div class="p-4 rounded-xl bg-surface-container-low opacity-75 flex flex-col justify-between gap-3">
+<div class="flex items-start justify-between">
+<span class="material-symbols-outlined text-[18px] text-outline">lock</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-outline font-label-sm text-label-sm">Locked</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold block mb-1">Bounded Autonomy</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Full autonomous dispatch strictly bounded by validated operational topic envelopes.</p>
+</div>
+<span class="font-label-sm text-label-sm text-error font-medium">Channel unverified</span>
+</div>
+</div>
+<!-- 6 Safety Toggles Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between gap-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Always escalate complaints</span>
+<span class="font-body-sm text-body-sm text-outline">Immediate SMS dispatch to Marcus Vance</span>
+</div>
+<div class="w-10 h-6 rounded-full bg-primary flex items-center justify-end px-1 flex-shrink-0 cursor-pointer shadow-sm">
+<div class="w-4 h-4 rounded-full bg-on-primary shadow-sm"></div>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between gap-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Require approval for quotes</span>
+<span class="font-body-sm text-body-sm text-outline">Forbids single-party price issuance</span>
+</div>
+<div class="w-10 h-6 rounded-full bg-primary flex items-center justify-end px-1 flex-shrink-0 cursor-pointer shadow-sm">
+<div class="w-4 h-4 rounded-full bg-on-primary shadow-sm"></div>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between gap-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Never invent pricing data</span>
+<span class="font-body-sm text-body-sm text-outline">Strict deterministic vector lookup</span>
+</div>
+<div class="w-10 h-6 rounded-full bg-primary flex items-center justify-end px-1 flex-shrink-0 cursor-pointer shadow-sm">
+<div class="w-4 h-4 rounded-full bg-on-primary shadow-sm"></div>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between gap-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Escalate unknown topics</span>
+<span class="font-body-sm text-body-sm text-outline">Handoff when confidence is under 92%</span>
+</div>
+<div class="w-10 h-6 rounded-full bg-primary flex items-center justify-end px-1 flex-shrink-0 cursor-pointer shadow-sm">
+<div class="w-4 h-4 rounded-full bg-on-primary shadow-sm"></div>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between gap-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Pause on human takeover</span>
+<span class="font-body-sm text-body-sm text-outline">Releases thread when live agent types</span>
+</div>
+<div class="w-10 h-6 rounded-full bg-primary flex items-center justify-end px-1 flex-shrink-0 cursor-pointer shadow-sm">
+<div class="w-4 h-4 rounded-full bg-on-primary shadow-sm"></div>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between gap-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Respect customer opt-outs</span>
+<span class="font-body-sm text-body-sm text-outline">Strict GDPR &amp; CCPA suppression</span>
+</div>
+<div class="w-10 h-6 rounded-full bg-primary flex items-center justify-end px-1 flex-shrink-0 cursor-pointer shadow-sm">
+<div class="w-4 h-4 rounded-full bg-on-primary shadow-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Sandbox Testing & Grounding Telemetry (5 of 12 cols, ~40-42%) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg min-w-0">
+<!-- SECTION 1: Live AI Sandbox & Grounding Inspector -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md sticky top-20">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Live AI Testing</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-primary font-code-sm text-code-sm font-semibold">NIM: llama3-70b</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Validate customer questions safely before live activation.</span>
+</div>
+<span class="px-2 py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase font-bold tracking-wide">Test Sandbox</span>
+</div>
+<!-- Chat Conversation Simulator -->
+<div class="flex flex-col gap-3 p-4 rounded-xl bg-surface-container-low max-h-[460px] overflow-y-auto">
+<!-- Incoming Simulated Inquirer -->
+<div class="flex items-start gap-2.5 max-w-[90%]">
+<div class="w-7 h-7 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold flex-shrink-0 mt-0.5">
+              US
+            </div>
+<div class="p-3 rounded-2xl rounded-tl-sm bg-surface-container-lowest text-on-surface shadow-sm">
+<p class="font-body-md text-body-md">How much does a 5kVA solar installation cost with battery backup?</p>
+<span class="font-label-sm text-label-sm text-outline block mt-1">Simulated Prospect • WhatsApp Sandbox</span>
+</div>
+</div>
+<!-- AI Response Draft -->
+<div class="flex items-start gap-2.5 max-w-[95%]">
+<div class="w-7 h-7 rounded-lg bg-gradient-to-br from-primary to-secondary text-on-primary flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="p-3 rounded-2xl rounded-tl-sm bg-surface-container-lowest text-on-surface shadow-sm">
+<span class="font-label-sm text-label-sm text-primary font-bold block mb-1">Rayne Solar Concierge (AI Draft)</span>
+<p class="font-body-md text-body-md leading-relaxed">
+                  I can certainly help you evaluate that! The overall investment for a 5kVA hybrid solar system depends on your specific roof structure, panel efficiency tier, and how many backup hours you require.
+                  <br/><br/>
+                  Could you tell me your general installation location and what essential appliances you'd like to keep powered during grid outages? That will allow our engineering team to calculate an exact quote.
+                </p>
+</div>
+<!-- Metadata & Grounding Inspector Card -->
+<div class="p-3 rounded-xl bg-surface-container text-on-surface flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between flex-wrap gap-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Test Only • Not Dispatched</span>
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-outline">Latency: 420ms</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm font-semibold shadow-sm">100% Grounded</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 pt-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Grounding Sources Activated:</span>
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary">data_object</span>
+<span>Pricing Guidelines (Rule #3: Site Survey Required)</span>
+</div>
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary">data_object</span>
+<span>Products &amp; Services (5kVA Hybrid Inverter Spec)</span>
+</div>
+</div>
+<!-- Operator Feedback & Grounding Evaluation -->
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface hover:text-primary font-label-sm text-label-sm shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[15px]">thumb_up</span>
+<span>Accurate</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface hover:text-error font-label-sm text-label-sm shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[15px]">thumb_down</span>
+<span>Needs Work</span>
+</button>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Save to Test Suite</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Question Prompt Box -->
+<div class="flex items-center gap-2 pt-1">
+<input class="flex-1 px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm outline-none focus:bg-surface-container transition-colors" placeholder="Ask your assistant a customer question..." type="text"/>
+<button class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:opacity-95 transition-opacity flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Send Test</span>
+</button>
+</div>
+<!-- Deployment Readiness Card -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Deployment Readiness</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">4 / 5 Done • 80%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[80%] rounded-full transition-all"></div>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>Business profile completed</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Verified</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>Knowledge base grounded</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">6 domains</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>Response rules verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">12 active</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>AI tested in sandbox</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">14 passed</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">pending</span>
+<span>WhatsApp channel verified</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Verify Now</button>
+</div>
+</div>
+</div>
+<!-- Immutable Activity & Audit Log -->
+<div class="flex flex-col gap-3 pt-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold">Audit &amp; Activity Log</span>
+<span class="px-2 py-0.2 rounded bg-surface-container text-outline font-label-sm text-label-sm tracking-wider uppercase">Immutable Trail</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-2">
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Rule approved: "Request size before quote"</span>
+<span class="font-label-sm text-label-sm text-outline">Marcus Vance • Operational Policy</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline flex-shrink-0">12m ago</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Test run: 5kVA pricing inquiry</span>
+<span class="font-label-sm text-label-sm text-outline">Sandbox automated runner • Compliant</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline flex-shrink-0">24m ago</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Knowledge updated: Q3 Inverter warranty clause</span>
+<span class="font-label-sm text-label-sm text-outline">Sarah Chen • Knowledge Lead</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline flex-shrink-0">2h ago</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Tone profile calibrated to "Balanced / Professional"</span>
+<span class="font-label-sm text-label-sm text-outline">Marcus Vance • Studio Parameter</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline flex-shrink-0">Yesterday</span>
+</div>
+</div>
+</div>
+<!-- Zero-Risk Guarantee Card -->
+<div class="p-3.5 rounded-xl bg-surface-container flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary flex-shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Zero-Risk Training Guarantee</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              No live customer will ever encounter an untrained scenario. In Mock Mode, tests do not interface with live WhatsApp, Web Chat, or Email channels.
+            </p>
+</div>
+</div>
+<!-- Assistive Empty States Reference Guide -->
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">tips_and_updates</span>
+<span class="font-label-sm text-label-sm">Setup Guide: Connect WhatsApp, add Q&amp;A pairs, or calibrate fail-safes.</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline cursor-pointer">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

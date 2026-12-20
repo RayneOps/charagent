@@ -1,0 +1,110 @@
+# RayneOps Chat (AI Business Communications) — local development stack.
+#
+# Host ports are chosen so this stack can run alongside RayneOps Social (../media),
+# whose dev compose binds 5433 (postgres) and 6380 (redis), and prod compose 4200/3200.
+#   web   http://localhost:3001
+#   api   http://localhost:8001
+#   db    127.0.0.1:5434  (database rayneops_chat_db)
+#   redis 127.0.0.1:6381
+# Values come from ./.env (copy .env.example). Defaults are safe: mock AI, outbound disabled.
+name: rayneops-chat
+
+x-api-env: &api-env
+  APP_ENV: ${APP_ENV:-development}
+  DATABASE_URL: postgresql+psycopg2://postgres:${CHAT_DB_PASSWORD:-postgres}@db:5432/rayneops_chat_db
+  REDIS_URL: redis://redis:6379/0
+  APP_SECRET_KEY: ${APP_SECRET_KEY:-dev-secret-key-change-me}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+  PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:3001}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3001}
+  DEFAULT_AI_PROVIDER: ${DEFAULT_AI_PROVIDER:-mock}
+  NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+  NVIDIA_BASE_URL: ${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+  NVIDIA_MODEL: ${NVIDIA_MODEL:-}
+  NVIDIA_TIMEOUT: ${NVIDIA_TIMEOUT:-60}
+  OUTBOUND_MODE: ${OUTBOUND_MODE:-disabled}
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${CHAT_DB_PASSWORD:-postgres}
+      POSTGRES_DB: rayneops_chat_db
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rayneops_chat_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6381:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    command: sh -c "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - ./apps/api:/app
+    environment: *api-env
+    ports:
+      - "8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  worker:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    command: celery -A worker.celery_app worker --loglevel=info --concurrency=1
+    volumes:
+      - ./apps/api:/app
+    environment: *api-env
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile.dev
+    command: npm run dev
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3001:3000"
+    environment:
+      # Read by the browser, so it must be the host-published API port.
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8001}
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Logs & Database
+*.log
+data/
+postgres_data/
+redis_data/
+*.sqlite3
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build outputs
+.next/
+out/
+.turbo/
+
+# Local test artefacts
+*.db
+apps/web/playwright-report/
+apps/web/test-results/
+apps/web/next-env.d.ts

@@ -1,0 +1,7 @@
+services:
+  api:
+    environment:
+      DEBUG: "true"
+  web:
+    environment:
+      NODE_ENV: development

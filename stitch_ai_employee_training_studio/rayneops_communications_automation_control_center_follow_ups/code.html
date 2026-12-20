@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#767586","primary-fixed-dim":"#c0c1ff","surface-tint":"#494bd6","on-tertiary-container":"#fffbff","primary-container":"#6063ee","inverse-primary":"#c0c1ff","on-surface-variant":"#464554","surface-container-highest":"#dae2fd","on-secondary":"#ffffff","tertiary-fixed":"#e2dfff","surface-container":"#eaedff","primary-fixed":"#e1e0ff","surface-dim":"#d2d9f4","tertiary-container":"#645efb","tertiary":"#4b41e1","error":"#ba1a1a","on-primary-fixed":"#07006c","on-surface":"#131b2e","on-error-container":"#93000a","surface-container-high":"#e2e7ff","surface-bright":"#faf8ff","surface-variant":"#dae2fd","on-primary":"#ffffff","on-secondary-container":"#fffbff","outline-variant":"#c7c4d7","surface-container-low":"#f2f3ff","on-tertiary-fixed":"#0f0069","on-error":"#ffffff","secondary-fixed-dim":"#d2bbff","on-tertiary-fixed-variant":"#3323cc","inverse-on-surface":"#eef0ff","surface":"#faf8ff","secondary-container":"#8a4cfc","on-primary-fixed-variant":"#2f2ebe","error-container":"#ffdad6","primary":"#4648d4","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","tertiary-fixed-dim":"#c3c0ff","on-background":"#131b2e","on-primary-container":"#fffbff","on-secondary-fixed-variant":"#5a00c6","secondary-fixed":"#eaddff","secondary":"#712ae2","background":"#faf8ff","inverse-surface":"#283044","on-secondary-fixed":"#25005a"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-xl":"2.5rem","space-lg":"1.5rem","space-sm":"0.5rem","margin":"2rem","space-xs":"0.25rem","gutter":"1.5rem","space-md":"1rem"},fontFamily:{"code-sm":["Inter"],"label-lg":["Inter"],"label-sm":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-md":["Inter"],"body-md":["Inter"]},fontSize:{"code-sm":["12px",{lineHeight:"16px",letterSpacing:"0em",fontWeight:"500"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"500"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.025em",fontWeight:"600"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"headline-sm":["18px",{lineHeight:"24px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"-0.005em",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-secondary via-primary to-primary-container flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[20px]">hub</span></div><div class="flex items-center gap-2"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">RayneOps</span><span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm tracking-wide uppercase font-semibold">Comm</span></div></div></div><div class="px-space-md pt-space-md pb-space-xs"><span class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider">Workspace Menu</span></div><nav class="flex flex-col gap-1 px-space-md" data-active-classes="bg-primary text-on-primary font-semibold shadow-sm"><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="overview" href="#">Overview</a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="inbox" href="#"><span>Inbox</span><span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">18</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="ai-employee" href="#"><span>AI Employee</span><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-sm">Active</span></a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="business-knowledge" href="#">Business Knowledge</a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="whatsapp" href="#">WhatsApp</a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="email" href="#">Email</a><a aria-current="page" class="flex items-center justify-between px-space-md py-2.5 rounded-xl transition-all duration-150 bg-primary text-on-primary font-semibold shadow-sm" data-path="follow-ups" href="#"><span>Follow-ups</span><span class="w-2 h-2 rounded-full bg-secondary-container"></span></a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="reports" href="#">Reports</a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="billing" href="#">Billing</a><a class="flex items-center px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="settings" href="#">Settings</a></nav></div><div class="p-space-md flex flex-col gap-3 mt-4"><div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2 shadow-sm"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Cluster Status</span><span class="w-2 h-2 rounded-full bg-primary"></span></div><div class="flex items-center justify-between font-label-md text-label-md"><span class="text-on-surface-variant">RayneOps-Comm-v4</span><span class="font-code-sm text-code-sm text-primary font-semibold">99.98%</span></div><div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden"><div class="bg-primary h-full w-[94%]"></div></div></div><div class="flex items-center justify-between px-space-sm py-1 text-on-surface-variant font-label-sm text-label-sm"><span>v2.14.0-enterprise</span><a class="text-primary hover:underline" href="#">Telemetry</a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-lg flex-1 max-w-2xl"><div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md shrink-0"><span class="hover:text-on-surface transition-colors cursor-pointer">Workspace</span><span class="text-outline">/</span><span class="text-primary font-semibold">Follow-ups</span></div><div class="relative w-full max-w-sm"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full pl-9 pr-14 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm outline-none focus:bg-surface-container transition-colors" placeholder="Search communications, logs..." type="text"/><div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-code-sm text-code-sm"><span>⌘</span><span>K</span></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center p-1 rounded-xl bg-surface-container-low shadow-sm"><div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container-lowest shadow-sm"><span class="w-2 h-2 rounded-full bg-secondary-container"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold">Mock Mode</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 text-outline hover:text-on-surface cursor-pointer transition-colors"><span class="material-symbols-outlined text-[15px]">memory</span><span class="font-label-sm text-label-sm font-medium">NVIDIA Connected</span></div></div><div class="h-6 w-px bg-surface-container-highest"></div><a class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span></a><a class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">help_outline</span></a><div class="h-6 w-px bg-surface-container-highest"></div><div class="flex items-center gap-3 pl-1"><div class="flex flex-col text-right leading-none"><span class="font-label-md text-label-md text-on-surface font-semibold">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline mt-0.5">Rayne Solar</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Command & Action Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-2 text-outline font-label-md text-label-md mb-1">
+<span>Workspace</span>
+<span>/</span>
+<span class="text-primary font-semibold">Follow-ups &amp; Autonomy Engine</span>
+<span class="ml-2 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-sm text-code-sm">v2.14-lock</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">Automation &amp; Follow-ups</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+        Choose what your AI can handle and keep customer conversations moving under verified safety guardrails.
+      </p>
+</div>
+<!-- Right Header Utilities -->
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-lg text-label-lg shadow-sm transition-all duration-150" id="btn-audit-toggle">
+<span class="material-symbols-outlined text-outline text-[18px]">verified_user</span>
+<span>Safety Audit Log</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-on-primary font-label-lg text-label-lg font-semibold shadow-md hover:shadow-lg hover:brightness-105 transition-all duration-150" id="btn-open-drawer">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Create Follow-up</span>
+</button>
+</div>
+</div>
+<!-- Top Operational Banner: AI Automation Status & Safety Counters -->
+<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm mb-space-lg relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-center gap-space-md max-w-3xl">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-low flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[32px]">shield_with_heart</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">AI Automation Status</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold tracking-wide uppercase flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+              Draft Only
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-outline">lock</span>
+              External sending disabled
+            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Your AI prepares contextual drafts for review. No customer messages are dispatched without manual team approval.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors flex items-center gap-2" onclick="document.getElementById('autonomy-section').scrollIntoView({behavior: 'smooth'})">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Configure Automation</span>
+</button>
+</div>
+</div>
+<!-- Quick Safety Metric Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mt-space-lg pt-space-md border-t-0 bg-surface-container-low/60 p-space-md rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">mark_email_read</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">0 Autonomously Dispatched</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">100% human approved touches</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">3 Follow-ups Pending</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Awaiting team validation</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary-container shadow-sm">
+<span class="material-symbols-outlined text-[20px]">timelapse</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">WhatsApp 24h Guard</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Session limits enforced active</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-tertiary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">price_check</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">Zero-Hallucination Lock</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Strict catalog lookup policy</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Autonomy Modes Tier (3 selectable options) -->
+<section class="mb-space-lg" id="autonomy-section">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Autonomy Level Selection</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select the dispatch governance framework for conversational AI follow-ups.</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Governed by RayneOps Policy Core</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card 1: Draft Only (Selected) -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm relative transition-all cursor-pointer ring-2 ring-primary" id="mode-card-draft">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">edit_note</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Draft Only</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Active Selection</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+          AI drafts personalized contextual replies and queue schedules. Your human team retains sole dispatch authority.
+        </p>
+<div class="p-space-sm rounded-xl bg-surface-container-low mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Recommended for high-trust customer lifecycles</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Safeguards: Complete Manual Gate</span>
+<span class="font-semibold text-primary">100% Supervised</span>
+</div>
+</div>
+<!-- Card 2: Supervised -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm relative hover:bg-surface-container-low/40 transition-all cursor-pointer" id="mode-card-supervised">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[24px]">supervisor_account</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Supervised</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Available</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+          AI prepares replies and auto-dispatches simple acknowledgments, holding quotes and complaints for mandatory team sign-off.
+        </p>
+<div class="p-space-sm rounded-xl bg-surface-container-low mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">rule</span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Category-based permission filters</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Human gate: Quotes &amp; Contracts</span>
+<span class="font-semibold text-outline">Partial Autonomous</span>
+</div>
+</div>
+<!-- Card 3: Bounded Autonomy (Locked) -->
+<div class="p-space-lg rounded-2xl bg-surface-container-low/70 shadow-sm relative opacity-85">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[24px]">lock</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Bounded Autonomy</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">gavel</span>
+            Locked
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+          AI sends routine, verified follow-ups within pre-cleared template parameters when connected channel compliance passes.
+        </p>
+<div class="p-space-sm rounded-xl bg-surface-container-highest/60 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Requires Meta Business Verification &amp; Security Pass</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Hardcoded Safety Boundaries</span>
+<span class="font-semibold text-outline">Inactive</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Response Policy Rules & Guardrails Bento Grid -->
+<section class="mb-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-space-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">policy</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Response Rules &amp; Hallucination Guardrails</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Operational safety boundaries strictly hardcoded into the AI reasoning engine.</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded-xl bg-surface-container-high text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>RayneOps Zero-Tolerance Hallucination Enforcer</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Rule 1: Always escalate complaints -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-secondary font-bold uppercase tracking-wider">RULE-ESC-01</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+              Mandatory Platform Policy
+            </span>
+</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface mb-1">Always escalate customer complaints</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+            Triggers instant manager push notifications and immediately transfers conversational thread to a human supervisor.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Confidence &lt; 98% or sentiment &lt; -0.3</span>
+<div class="w-10 h-5 bg-primary rounded-full relative p-0.5 cursor-not-allowed">
+<div class="w-4 h-4 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</div>
+</div>
+</div>
+<!-- Rule 2: Require approval for quotations -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-secondary font-bold uppercase tracking-wider">RULE-FIN-02</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+              Mandatory Platform Policy
+            </span>
+</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface mb-1">Require human sign-off for quotations</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+            Forbids single-party commercial rate commitments; requires electronic review from sales engineering lead before queue clearance.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Dual-key verification active</span>
+<div class="w-10 h-5 bg-primary rounded-full relative p-0.5 cursor-not-allowed">
+<div class="w-4 h-4 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</div>
+</div>
+</div>
+<!-- Rule 3: Never invent prices -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-secondary font-bold uppercase tracking-wider">RULE-ACC-03</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[13px]">security</span>
+              Strict Policy
+            </span>
+</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface mb-1">Never invent unindexed product prices</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+            Restricts solar hardware and installation figures strictly to line items verified in your synced Business Knowledge Base.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Synced to SKUs (48 items)</span>
+<div class="w-10 h-5 bg-primary rounded-full relative p-0.5 cursor-not-allowed">
+<div class="w-4 h-4 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</div>
+</div>
+</div>
+<!-- Rule 4: Escalate unknown questions -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-secondary font-bold uppercase tracking-wider">RULE-UNC-04</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Configurable</span>
+</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface mb-1">Escalate low-confidence queries</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+            Hands off conversation gracefully to support staff whenever vector alignment confidence score drops under 94%.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-primary font-semibold">Cutoff: 94.0%</span>
+<button class="w-10 h-5 bg-primary rounded-full relative p-0.5 focus:outline-none">
+<div class="w-4 h-4 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</button>
+</div>
+</div>
+<!-- Rule 5: Pause on human takeover -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-secondary font-bold uppercase tracking-wider">RULE-INT-05</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Safety Lockout</span>
+</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface mb-1">Pause automation on staff takeover</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+            Instantly freezes scheduled follow-up countdowns and AI suggestions when an operator opens or types in a thread.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Auto-resume delay: 4 hours</span>
+<button class="w-10 h-5 bg-primary rounded-full relative p-0.5 focus:outline-none">
+<div class="w-4 h-4 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</button>
+</div>
+</div>
+<!-- Rule 6: Respect customer opt-outs -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-secondary font-bold uppercase tracking-wider">RULE-CMP-06</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+              Mandatory Platform Policy
+            </span>
+</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface mb-1">Respect customer opt-outs &amp; STOP</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+            Strict compliance with keywords (STOP, UNSUBSCRIBE, CANCEL) and NDPR/GDPR customer privacy statutes.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Automatic suppression lists</span>
+<div class="w-10 h-5 bg-primary rounded-full relative p-0.5 cursor-not-allowed">
+<div class="w-4 h-4 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Channel Permissions (WhatsApp vs Corporate Email) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-lg">
+<!-- WhatsApp Card -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-start justify-between mb-space-md">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-surface-container-low flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[24px]">chat</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">WhatsApp Business API</h3>
+<p class="font-label-sm text-label-sm text-outline">Meta Official Direct Cloud Connector</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+          Sandbox Mode (Test Credentials)
+        </span>
+</div>
+<div class="space-y-3 font-body-sm text-body-sm">
+<div class="p-3 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">schedule</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Customer Service Window</span>
+<span class="text-on-surface-variant">24-Hour Session Window strictly monitored. Outside 24h requires approved Meta utility templates with opt-in verification.</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">verified</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Template Requirements</span>
+<span class="text-on-surface-variant">3 Pre-Approved Templates on file (Quotation Reminder, Support Update, Site Survey Notice).</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0 mt-0.5">lock_person</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Auto-Reply Eligibility</span>
+<span class="text-on-surface-variant">Draft suggestions only; external autonomous dispatch locked until business entity verification clears.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Email Card -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-start justify-between mb-space-md">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-surface-container-low flex items-center justify-center text-primary-container shadow-sm">
+<span class="material-symbols-outlined text-[24px]">alternate_email</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Corporate Email</h3>
+<p class="font-label-sm text-label-sm text-outline">OAuth 2.0 via Google Workspace (Rayne Solar)</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          Connected &amp; Supervised
+        </span>
+</div>
+<div class="space-y-3 font-body-sm text-body-sm">
+<div class="p-3 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">edit_document</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Mode Configuration</span>
+<span class="text-on-surface-variant">Draft-Only Mode Active. RayneOps surfaces rich inline drafts in agent inboxes with contextual citation tags.</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">category</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Allowed Routine Categories</span>
+<span class="text-on-surface-variant">Inbound lead triage, technical inverter specifications, and calendar appointment scheduling.</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5">escalator_warning</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Sensitive Escalation Matrix</span>
+<span class="text-on-surface-variant">Financial questions, custom discount inquiries, and battery warranty disputes route directly to senior ops.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Scheduled Follow-ups Queue (Main Worksurface) -->
+<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm mb-space-lg">
+<!-- Queue Header & Filters -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Scheduled Follow-ups Queue</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">Demo Data Mode</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">• 4 items in pipeline</span>
+</div>
+<!-- Filters Strip -->
+<div class="flex items-center gap-2 flex-wrap">
+<div class="relative min-w-[240px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm outline-none focus:bg-surface-container transition-colors" id="queue-search" placeholder="Search customer, phone or intent..." type="text"/>
+</div>
+<select class="px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md outline-none cursor-pointer">
+<option>All Channels</option>
+<option>WhatsApp Business</option>
+<option>Email</option>
+</select>
+<select class="px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md outline-none cursor-pointer">
+<option>All Statuses</option>
+<option>Pending Review</option>
+<option>Approved • Scheduled</option>
+<option>Draft</option>
+</select>
+<div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">calendar_month</span>
+<span>Next 7 Days</span>
+</div>
+</div>
+</div>
+<!-- Responsive Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-4 rounded-l-xl">Customer</th>
+<th class="py-3 px-4">Channel</th>
+<th class="py-3 px-4">Reason / Intent</th>
+<th class="py-3 px-4">Scheduled For</th>
+<th class="py-3 px-4">Approval Status</th>
+<th class="py-3 px-4 text-right rounded-r-xl">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-md text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed font-bold flex items-center justify-center font-label-md text-label-md">
+                  AY
+                </div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface">Amina Yusuf</div>
+<div class="font-code-sm text-code-sm text-outline">+234 803 112 4490</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                WhatsApp
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="max-w-xs">
+<div class="font-semibold text-on-surface">Requested quotation follow-up</div>
+<div class="font-body-sm text-body-sm text-outline truncate">5kVA Solar &amp; Inverter package inquiry check-in</div>
+</div>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md">
+<div class="text-on-surface font-semibold">Tomorrow, 10:00 AM</div>
+<div class="text-outline font-code-sm text-code-sm">WAT (UTC+1)</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Approved • Scheduled
+              </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+                  View Draft
+                </button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" title="Reschedule">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container/20 transition-colors" title="Cancel">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold flex items-center justify-center font-label-md text-label-md">
+                  DC
+                </div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface">David Cole</div>
+<div class="font-code-sm text-code-sm text-outline">d.cole@westbridge.ng</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                Email
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="max-w-xs">
+<div class="font-semibold text-on-surface">Commercial proposal reminder</div>
+<div class="font-body-sm text-body-sm text-outline truncate">Commercial roof survey proposal check-in</div>
+</div>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md">
+<div class="text-on-surface font-semibold">Friday, 2:00 PM</div>
+<div class="text-outline font-code-sm text-code-sm">WAT (UTC+1)</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span>
+                Pending Review
+              </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-sm hover:brightness-105 transition-all">
+                  Review &amp; Approve
+                </button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" title="Reschedule">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container/20 transition-colors" title="Cancel">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-bold flex items-center justify-center font-label-md text-label-md">
+                  TA
+                </div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface">Tomi Ade</div>
+<div class="font-code-sm text-code-sm text-outline">+234 812 555 0199</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                WhatsApp
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="max-w-xs">
+<div class="font-semibold text-on-surface">Support case update</div>
+<div class="font-body-sm text-body-sm text-outline truncate">Lithium battery firmware diagnostic status</div>
+</div>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md">
+<div class="text-on-surface font-semibold">Next Monday, 09:00 AM</div>
+<div class="text-outline font-code-sm text-code-sm">WAT (UTC+1)</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Approved • Scheduled
+              </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+                  View Draft
+                </button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" title="Reschedule">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container/20 transition-colors" title="Cancel">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center font-label-md text-label-md">
+                  CO
+                </div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface">Chukwudi Obi</div>
+<div class="font-code-sm text-code-sm text-outline">+234 809 333 7810</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                WhatsApp
+              </span>
+</td>
+<td class="py-4 px-4">
+<div class="max-w-xs">
+<div class="font-semibold text-on-surface">Site inspection confirmation check-in</div>
+<div class="font-body-sm text-body-sm text-outline truncate">Confirming address details for engineering visit</div>
+</div>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md">
+<div class="text-on-surface font-semibold">Saturday, 11:30 AM</div>
+<div class="text-outline font-code-sm text-code-sm">WAT (UTC+1)</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-outline">pending</span>
+                Draft • Needs Details
+              </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+                  Edit Draft
+                </button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" title="Reschedule">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container/20 transition-colors" title="Cancel">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Safety & Immutable Audit Trail Component -->
+<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm mb-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">history_toggle_off</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Safety &amp; Audit Trail</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">Immutable Ledger</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Real-time sync • SHA-256 Signature Logged</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-md">
+<div class="p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm mb-1">
+<span>Marcus Vance</span>
+<span>14m ago</span>
+</div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Automation mode confirmed</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Kept system state in "Draft Only" mode</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm mb-1">
+<span>Solara AI (Supervised)</span>
+<span>32m ago</span>
+</div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Follow-up created</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Amina Yusuf draft generated from chat</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm mb-1">
+<span>Marcus Vance</span>
+<span>1h ago</span>
+</div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Draft approved</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">5kVA quoting follow-up scheduled for 10:00 AM</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm mb-1">
+<span>Safety Guardrail Core</span>
+<span>Yesterday, 16:40</span>
+</div>
+<div class="font-label-md text-label-md font-bold text-secondary">Follow-up cancelled</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Lead opted out via chat keyword trigger</div>
+</div>
+</div>
+<!-- Assurance Banner -->
+<div class="p-space-md rounded-xl bg-surface-container-high/60 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">verified_user</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Zero Unsolicited Broadcast Policy:</strong> RayneOps Communications strictly adheres to consent-first outbound protocols. Messages can only be scheduled following an active customer inquiry, quotation request, or explicit contract service milestone.
+      </p>
+</div>
+</section>
+<!-- Split Slide-over Drawer / Creation Panel Modal (Visible overlay for scheduling follow-ups) -->
+<div class="fixed inset-0 z-50 flex justify-end bg-inverse-surface/30 backdrop-blur-sm transition-opacity duration-200" id="drawer-container">
+<div class="w-full max-w-xl h-full bg-surface-container-lowest shadow-2xl flex flex-col justify-between overflow-y-auto">
+<!-- Drawer Header -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-between sticky top-0 z-20">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Consent-Based</span>
+<span class="font-label-sm text-label-sm text-outline">ID: FLW-9082</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Schedule New Follow-up</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Set up a compliant, customer-requested conversational touchpoint.</p>
+</div>
+<button class="w-9 h-9 rounded-xl bg-surface-container-lowest flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors shadow-sm" id="btn-close-drawer">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Form Body -->
+<div class="p-space-lg space-y-space-md flex-1">
+<!-- Customer Selector -->
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-outline tracking-wider mb-1.5">Recipient Customer</label>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center font-label-md text-label-md">
+                AY
+              </div>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Amina Yusuf</span>
+<span class="font-code-sm text-code-sm text-outline">+234 803 112 4490 (Ikeja, Lagos)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Channel Selector -->
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-outline tracking-wider mb-1.5">Communication Channel</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-3 rounded-xl bg-surface-container-high text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>WhatsApp (Official API)</span>
+</button>
+<button class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">email</span>
+<span>Corporate Email</span>
+</button>
+</div>
+</div>
+<!-- Follow-up Purpose & Category -->
+<div class="grid grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-outline tracking-wider mb-1.5">Purpose / Category</label>
+<select class="w-full px-3 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md outline-none">
+<option>Quotation Check-in</option>
+<option>Meeting Reminder</option>
+<option>Post-Service Satisfaction</option>
+<option>Site Inspection Coordination</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-outline tracking-wider mb-1.5">Consent Basis</label>
+<select class="w-full px-3 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md outline-none">
+<option>Explicit Customer Request in Chat</option>
+<option>Active Inbound Inquiry</option>
+<option>Service Contract SLA</option>
+</select>
+</div>
+</div>
+<!-- Timing -->
+<div class="grid grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-outline tracking-wider mb-1.5">Schedule Date</label>
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-outline text-[18px]">calendar_today</span>
+<span>Tomorrow (Oct 24)</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-outline tracking-wider mb-1.5">Dispatch Time (WAT)</label>
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-outline text-[18px]">schedule</span>
+<span>10:00 AM (UTC+1)</span>
+</div>
+</div>
+</div>
+<!-- AI Draft Textarea (Grounded) -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-label-sm text-label-sm uppercase text-outline tracking-wider">AI Prepared Draft Message</label>
+<span class="font-code-sm text-code-sm text-primary font-semibold">Confidence: 98.6% • RayneOps Knowledge Base</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md leading-relaxed relative">
+            Hello Amina, following up on your 5kVA Solar &amp; Battery inquiry yesterday. Marcus prepared your preliminary site assessment estimate for the Ikeja residence. Would you like us to dispatch our engineer for physical verification this Thursday?
+          </div>
+<p class="font-label-sm text-label-sm text-outline mt-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+            Grounded in knowledge doc: Solar_Pricing_Matrix_Q4_v2.pdf
+          </p>
+</div>
+<!-- WhatsApp Policy Notice Box -->
+<div class="p-3.5 rounded-xl bg-surface-container-high/70 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">WhatsApp 24-Hour Policy Checked:</strong> This proposed dispatch timestamp falls squarely within the customer’s active 24h conversation window. No external Meta template submission fee required.
+          </div>
+</div>
+<!-- Approval Requirement Toggle -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Require Manual Sign-off Before Dispatch</div>
+<div class="font-body-sm text-body-sm text-outline">Draft will hold in approval queue until an operator authorizes send.</div>
+</div>
+<div class="w-10 h-5 bg-primary rounded-full relative p-0.5 cursor-pointer">
+<div class="w-4 h-4 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-end gap-space-sm sticky bottom-0 z-20">
+<button class="px-4 py-2.5 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors shadow-sm" id="btn-cancel-drawer">
+          Save as Draft
+        </button>
+<button class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-md hover:brightness-105 transition-all" id="btn-confirm-schedule">
+          Schedule Follow-up
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactions for Autonomy Selection and Drawer toggle
+  const drawer = document.getElementById('drawer-container');
+  const openBtn = document.getElementById('btn-open-drawer');
+  const closeBtn = document.getElementById('btn-close-drawer');
+  const cancelBtn = document.getElementById('btn-cancel-drawer');
+  const confirmBtn = document.getElementById('btn-confirm-schedule');
+  const auditBtn = document.getElementById('btn-audit-toggle');
+
+  function closeDrawer() {
+    drawer.classList.add('hidden');
+  }
+
+  function openDrawer() {
+    drawer.classList.remove('hidden');
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (cancelBtn) cancelBtn.addEventListener('click', closeDrawer);
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', () => {
+      alert('Follow-up successfully added to the scheduled queue for review.');
+      closeDrawer();
+    });
+  }
+
+  // Card selector mock
+  const draftCard = document.getElementById('mode-card-draft');
+  const supervisedCard = document.getElementById('mode-card-supervised');
+
+  if (supervisedCard && draftCard) {
+    supervisedCard.addEventListener('click', () => {
+      supervisedCard.classList.add('ring-2', 'ring-primary');
+      draftCard.classList.remove('ring-2', 'ring-primary');
+    });
+
+    draftCard.addEventListener('click', () => {
+      draftCard.classList.add('ring-2', 'ring-primary');
+      supervisedCard.classList.remove('ring-2', 'ring-primary');
+    });
+  }
+
+  if (auditBtn) {
+    auditBtn.addEventListener('click', () => {
+      alert('Safety Audit Log: Immutable cryptographic ledger is 100% synchronized with RayneOps Policy Guard.');
+    });
+  }
+</script></main></div></body></html>
