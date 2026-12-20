@@ -105,7 +105,7 @@ export type KnowledgeDoc = { published:boolean; version:number; id: string; titl
 
 export type FollowUp = { id: string; customer: string; channel: string; purpose: string; scheduled_for: string; status: string }
 
-export type Billing = { plan_name: string; status: string; monthly_reply_limit: number; replies_used: number; payments?: string }
+export type Billing = { access?:string; paid_through?:string; plan_name: string; status: string; monthly_reply_limit: number; replies_used: number; payments?: string }
 
 export type AIPreview = {
   reply: string

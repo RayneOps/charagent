@@ -98,3 +98,5 @@ def test_cloud(client, make_tenant, db, monkeypatch, outcome):
             }
         )
         assert msg.delivery_status == "read"
+        timing = client.get(f"/api/inbox/{x}/response-time", headers=a).json()
+        assert timing["answered"] == 1 and timing["median_seconds"] == 0

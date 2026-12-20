@@ -3,7 +3,7 @@ from config import Settings
 
 
 def test_contract():
-    example = Path(__file__).resolve().parents[3] / ".env.example"
+    example = next(p / ".env.example" for p in Path(__file__).resolve().parents if (p / ".env.example").is_file())
     for line in example.read_text().splitlines():
         assert line.split("=")[0] in Settings.model_fields
     cfg = Settings(

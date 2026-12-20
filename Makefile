@@ -15,14 +15,15 @@ ps:
 migrate:
 	docker compose exec api alembic upgrade head
 
-# Backend tests against a dedicated Postgres test database (never the dev database).
+# Fresh disposable Postgres with migration, restore and test databases.
 test:
-	docker compose exec -T db psql -U postgres -tc "SELECT 1 FROM pg_database WHERE datname='rayneops_chat_test'" | grep -q 1 || \
-	  docker compose exec -T db psql -U postgres -c "CREATE DATABASE rayneops_chat_test"
-	docker compose exec -T -e TEST_DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/rayneops_chat_test api python -m pytest -q
+	cd apps/api && python check_upgrade.py
 
 test-sqlite:
-	docker compose exec -T api python -m pytest -q
+	docker compose run --rm --no-deps -v "$(CURDIR)/.env.example:/app/.env.example:ro" -e TEST_DATABASE_URL=sqlite:////tmp/charagent-test.db api python -m pytest -q -p no:cacheprovider
+
+lint:
+	ruff check --select E9,F63,F7,F82 apps/api
 
 web-check:
 	cd apps/web && npm run typecheck && npm run build

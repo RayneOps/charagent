@@ -102,6 +102,7 @@ def test_nvidia_request_shape_and_parsing(client, make_tenant, monkeypatch):
         context = json.loads(
             body["messages"][0]["content"].split("Business knowledge:\n")[-1]
         )
+        assert context[0]["id"] == "source0"
         return _completion(
             "<think>internal</think>"
             + json.dumps(

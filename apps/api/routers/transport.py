@@ -379,6 +379,8 @@ def dispatch(db, mid):
         .first()
     )
     now = datetime.utcnow()
+    from services.entitlements import access
+
     if not (
         actor
         and link
@@ -386,9 +388,7 @@ def dispatch(db, mid):
         and settings.WHATSAPP_ENABLED
         and settings.OUTBOUND_ENABLED
         and sub
-        and sub.status == "active"
-        and sub.current_period_end
-        and sub.current_period_end > now
+        and access(sub, now) in ("paid", "grace")
         and msg.evidence["version"] == conv.version
         and free_form_allowed(conv.last_inbound, now, True, conv.opted_out)
     ):

@@ -26,6 +26,12 @@ def period(sub):
 
 def reserve(db, org, key, kind="draft"):
     sub = locked(db, org)
+    from services.entitlements import access
+
+    if sub.current_period_end and access(sub, datetime.utcnow()) == "expired":
+        raise HTTPException(
+            402, "Paid period expired. Manual records remain available."
+        )
     window = period(sub)
     entries = db.query(Usage).filter_by(org=org, period=window, kind=kind)
     entries.filter(

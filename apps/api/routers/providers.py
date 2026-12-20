@@ -118,9 +118,7 @@ async def receive(source: str, request: Request, db: Session = Depends(get_db)):
                 key=key,
                 source=source,
                 payload=seal(bytes(raw), key),
-                status="pending"
-                if source == "whatsapp" and not settings.is_production
-                else "quarantine",
+                status="pending" if not settings.is_production else "quarantine",
             )
         )
         try:
@@ -212,26 +210,153 @@ async def verify(
     )
     if not row:
         raise HTTPException(404)
+    if settings.is_production:
+        raise HTTPException(503, "Commercial activation is closed")
     if row.status != "verified":
         data = await paystack("GET", "/transaction/verify/" + row.reference)
-        customer = data.get("customer")
-        meta = data.get("metadata")
-        plan = data.get("plan")
-        if isinstance(plan, dict):
-            plan = plan.get("plan_code")
-        if not (
-            data.get("status") == "success"
-            and data.get("currency") == "NGN"
-            and data.get("amount") == 2500000
-            and data.get("reference") == row.reference
-            and plan == row.plan == settings.PAYSTACK_PLAN_CODE_BUSINESS
-            and data.get("domain") == ("live" if settings.is_production else "test")
-            and isinstance(customer, dict)
-            and customer.get("email") == row.email
-            and isinstance(meta, dict)
-            and meta.get("workspace") == str(org_id)
-        ):
-            raise HTTPException(409, "Transaction details did not match")
-        row.status = "verified"
+        validate_charge(row, data)
+        apply_charge(db, row, data)
         db.commit()
-    return {"status": row.status, "reference": reference, "entitlement_changed": False}
+    return {"status": row.status, "reference": reference, "mode": "test"}
+
+
+def validate_charge(row, data):
+    customer = data.get("customer")
+    meta = data.get("metadata")
+    plan = data.get("plan")
+    if isinstance(plan, dict):
+        plan = plan.get("plan_code")
+    if not (
+        data.get("status") == "success"
+        and data.get("currency") == "NGN"
+        and data.get("amount") == 2500000
+        and data.get("reference") == row.reference
+        and plan == row.plan == settings.PAYSTACK_PLAN_CODE_BUSINESS
+        and data.get("domain") == ("live" if settings.is_production else "test")
+        and isinstance(customer, dict)
+        and customer.get("email") == row.email
+        and isinstance(meta, dict)
+        and meta.get("workspace") == str(row.org)
+    ):
+        raise HTTPException(409, "Transaction details did not match")
+
+
+def apply_charge(db, row, data):
+    import calendar
+    from datetime import datetime, timezone
+    from services.usage import locked
+
+    if row.status == "verified":
+        return
+    sub = locked(db, row.org)
+    if sub.plan_name != "business" or settings.is_production:
+        raise HTTPException(409, "Plan migration requires operator review")
+    try:
+        paid = datetime.fromisoformat(data["paid_at"].replace("Z", "+00:00"))
+        if not paid.tzinfo:
+            raise ValueError()
+        paid = paid.astimezone(timezone.utc).replace(tzinfo=None)
+    except (ValueError, TypeError, KeyError, AttributeError):
+        raise HTTPException(409, "Verified payment timestamp required")
+    if paid > datetime.utcnow() + timedelta(minutes=1):
+        raise HTTPException(409, "Future payment timestamp")
+    year, month = paid.year + int(paid.month == 12), paid.month % 12 + 1
+    end = paid.replace(
+        year=year, month=month, day=min(paid.day, calendar.monthrange(year, month)[1])
+    )
+    if sub.current_period_end and paid < sub.current_period_end - timedelta(hours=12):
+        raise HTTPException(409, "Overlapping periods require review")
+    row.status = "verified"
+    sub.current_period_end = end
+    sub.status = "active"
+    sub.replies_used = 0
+
+
+async def reconcile(db, receipt):
+    from services.usage import locked
+    import re
+
+    # Staging only. A receipt can never grant production access.
+    if settings.is_production or not settings.BILLING_ENABLED:
+        return
+    body = json.loads(unseal(receipt.payload, receipt.key))
+    event = body["event"]
+    details = body["data"]
+    if event == "charge.success":
+        reference = details["reference"]
+        if not re.fullmatch(r"[a-zA-Z0-9.=-]{1,64}", reference):
+            raise ValueError()
+        row = (
+            db.query(Checkout).filter_by(reference=reference).with_for_update().first()
+        )
+        if row and row.status == "verified":
+            receipt.status = "processed"
+            return
+        data = await paystack("GET", "/transaction/verify/" + reference)
+        if not row:
+            org = uuid.UUID(data["metadata"]["workspace"])
+            email = data["customer"]["email"]
+            previous = (
+                db.query(Checkout)
+                .filter_by(
+                    org=org,
+                    status="verified",
+                    email=email,
+                    plan=settings.PAYSTACK_PLAN_CODE_BUSINESS,
+                )
+                .first()
+            )
+            if not previous or data.get("channel") != "card":
+                raise ValueError()
+            row = Checkout(
+                org=org, email=email, plan=previous.plan, reference=reference
+            )
+            db.add(row)
+        validate_charge(row, data)
+        apply_charge(db, row, data)
+    elif event in (
+        "invoice.payment_failed",
+        "subscription.not_renew",
+        "subscription.disable",
+    ):
+        # Require a known verified reference and matching workspace. Unknown subscriptions are quarantined.
+        meta = details["metadata"]
+        org = uuid.UUID(meta["workspace"])
+        if (
+            not db.query(Checkout)
+            .filter_by(
+                org=org,
+                status="verified",
+                reference=meta["paid_reference"],
+                email=details["customer"]["email"],
+                plan=settings.PAYSTACK_PLAN_CODE_BUSINESS,
+            )
+            .first()
+        ):
+            raise ValueError()
+        sub = locked(db, org)
+        if (
+            not sub.current_period_end
+            or sub.current_period_end.isoformat() != meta["period_end"]
+        ):
+            raise ValueError()
+        if event != "invoice.payment_failed":
+            sub.status = "cancelling"
+        elif sub.status != "cancelling":
+            sub.status = "past_due"
+    else:
+        raise ValueError()
+    receipt.status = "processed"
+
+
+@router.get("/billing/{org_id}/history")
+def history(
+    org_id: uuid.UUID, member=Depends(require_owner), db: Session = Depends(get_db)
+):
+    return [
+        {"reference": row.reference, "created": row.created, "status": row.status}
+        for row in db.query(Checkout)
+        .filter_by(org=org_id)
+        .order_by(Checkout.created.desc())
+        .limit(100)
+    ]

@@ -240,10 +240,18 @@ class NVIDIAService:
         biz_name = (
             business_profile.business_name if business_profile else "the business"
         )
+        # Short per-request aliases avoid exporting internal identifiers or
+        # having phone-number redaction accidentally change a UUID.
+        from types import SimpleNamespace
+
+        aliases = [
+            SimpleNamespace(id=f"source{i}", title=d.title, content=d.content)
+            for i, d in enumerate(knowledge_docs[:5])
+        ]
         context = json.dumps(
             [
                 {"id": str(d.id), "title": d.title, "text": d.content[:700]}
-                for d in knowledge_docs[:5]
+                for d in aliases
             ],
             ensure_ascii=False,
         )
@@ -269,9 +277,9 @@ class NVIDIAService:
             max_tokens=settings.NVIDIA_MAX_TOKENS,
             temperature=settings.NVIDIA_TEMPERATURE,
         )
-        proposal = validate_proposal(
-            reply, classification, customer_message, knowledge_docs
-        )
+        proposal = validate_proposal(reply, classification, customer_message, aliases)
+        mapping = {alias.id: str(doc.id) for alias, doc in zip(aliases, knowledge_docs)}
+        proposal.sources = [mapping[k] for k in proposal.sources]
         return {
             "proposal": proposal.model_dump(exclude={"reply"}),
             "reply": proposal.reply,

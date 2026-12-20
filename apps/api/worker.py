@@ -145,3 +145,35 @@ def process_cloud():
         ):
             dispatch(db, mid)
             db.rollback()
+
+
+celery_app.conf.beat_schedule["billing-events"] = {
+    "task": "charagent.billing",
+    "schedule": 120.0,
+}
+
+
+@celery_app.task(name="charagent.billing", ignore_result=True)
+def process_billing():
+    if settings.is_production or not settings.BILLING_ENABLED:
+        return
+    import asyncio
+    from routers.providers import reconcile
+
+    with SessionLocal() as db:
+        for _ in range(20):
+            item = (
+                db.query(Receipt)
+                .filter_by(source="paystack", status="pending")
+                .order_by(Receipt.received)
+                .with_for_update(skip_locked=True)
+                .first()
+            )
+            if not item:
+                break
+            try:
+                with db.begin_nested():
+                    asyncio.run(reconcile(db, item))
+            except Exception:
+                item.status = "quarantine"
+            db.commit()

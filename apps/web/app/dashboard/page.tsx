@@ -244,6 +244,8 @@ export default function DashboardOverview() {
 }
 
 function Queues({id}:{id:string}){
+ const [timing,setTiming]=useState<{median_seconds:number|null,answered:number,unanswered:number}|null>(null)
+ useEffect(()=>{api('/api/inbox/'+id+'/response-time').then(setTiming).catch(()=>setTiming(null))},[id])
  const [rows,set]=useState<{stage:string,waiting:boolean,reminder:string|null,paused:boolean,booked:number,collected:number,first_quote?:string}[]>([])
  const [error,warn]=useState('')
  const [start,from]=useState('')
@@ -265,6 +267,6 @@ function Queues({id}:{id:string}){
  <tr><th title="Confirmed wins divided by distinct quoted deals">Won</th><td>{wins.length} ({cohort.length?Math.round(100*wins.length/cohort.length)+'%':'—'})</td></tr>
  <tr><th title="Accepted revision on each confirmed win">Booked</th><td>{total('booked')}</td></tr>
  <tr><th title="Payments less reversals">Net collected</th><td>{total('collected')}</td></tr>
- </tbody></table><p>First response median unavailable until outbound sent events are verified.</p></details></>}
+ </tbody></table><p title="All live threads. First inbound to first provider sent event, excluding unanswered threads.">First response median · {timing?.median_seconds!=null?timing.median_seconds+'s':'No verified sent events'}{timing&&' · '+timing.answered+' answered · '+timing.unanswered+' unanswered'}</p></details></>}
  </section>
 }

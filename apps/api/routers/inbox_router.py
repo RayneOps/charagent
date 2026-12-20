@@ -343,3 +343,45 @@ def reject_message(
         conv.status = ConversationStatus.HUMAN_HANDLING
     db.commit()
     return _message_out(msg)
+
+
+@router.get("/{org_id}/response-time")
+def response_time(
+    org_id: uuid.UUID, membership=Depends(require_reader), db: Session = Depends(get_db)
+):
+    """Median seconds to first verified sent event for each live thread."""
+    from statistics import median
+
+    samples = []
+    unanswered = 0
+    for conv in db.query(Conversation).filter(
+        Conversation.organization_id == org_id, Conversation.phone_id.isnot(None)
+    ):
+        inbound = (
+            db.query(Message)
+            .filter_by(conversation_id=conv.id, sender_type="customer")
+            .order_by(Message.created_at)
+            .first()
+        )
+        if not inbound:
+            continue
+        stamps = [
+            m.evidence["sent"]
+            for m in db.query(Message).filter_by(
+                conversation_id=conv.id, sender_type="human"
+            )
+            if m.evidence and m.evidence.get("sent") and m.provider_id
+        ]
+        if stamps and datetime.utcfromtimestamp(min(stamps)) >= inbound.created_at:
+            samples.append(
+                (
+                    datetime.utcfromtimestamp(min(stamps)) - inbound.created_at
+                ).total_seconds()
+            )
+        else:
+            unanswered += 1
+    return {
+        "median_seconds": median(samples) if samples else None,
+        "answered": len(samples),
+        "unanswered": unanswered,
+    }

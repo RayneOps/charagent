@@ -41,9 +41,7 @@ def test_ingress(monkeypatch, client, db, source, header, algo, prefix):
     for _ in range(2):
         assert client.post(url, content=raw, headers={header: sig}).status_code == 200
     receipt = db.query(Receipt).one()
-    assert "sample" not in receipt.payload and receipt.status == (
-        "pending" if source == "whatsapp" else "quarantine"
-    )
+    assert "sample" not in receipt.payload and receipt.status == "pending"
     assert p.unseal(receipt.payload, receipt.key) == raw
 
 
@@ -71,6 +69,7 @@ def test_checkout(client, make_tenant, monkeypatch):
             data.update(
                 customer={"email": data["email"]},
                 status="success",
+                paid_at=datetime.now(timezone.utc).isoformat(),
                 domain="test",
                 authorization_url="https://checkout.paystack.com/fixture",
             )
