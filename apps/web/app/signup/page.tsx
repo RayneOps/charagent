@@ -21,12 +21,12 @@ export default function SignupPage() {
     setError('')
     setBusy(true)
     try {
-      const data = await api<{ access_token: string }>('/api/auth/register', {
+      const result=await api('/api/auth/register', {
         method: 'POST',
         json: { email, password, full_name: fullName },
       })
-      localStorage.setItem('token', data.access_token)
-      router.push('/dashboard')
+      localStorage.removeItem('token')
+      router.push(result.verification?'/account?verify=1':'/dashboard')
     } catch (err: any) {
       setError(err.message)
     } finally {

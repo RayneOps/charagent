@@ -1,17 +1,10 @@
-# RayneOps AI Business Communications SaaS - Architecture Overview
+# CharAgent by RayneOps
 
-## System Components
-1. **Frontend (`apps/web`)**: Next.js 16, TypeScript, Tailwind CSS, shadcn/ui primitives.
-2. **Backend API (`apps/api`)**: FastAPI, Pydantic v2, SQLAlchemy 2, Alembic migrations.
-3. **Database & Cache**: PostgreSQL 15 (with pgvector support) and Redis 7.
-4. **Workers (`workers/communications`)**: Celery background workers for asynchronous tasks, email polling, follow-ups, and webhook processing.
-5. **AI Routing Layer**: Multi-provider LLM abstraction (Grok, NVIDIA, OpenRouter, Mock).
-6. **Integrations**: Official Meta WhatsApp Cloud API, Gmail OAuth, Microsoft Graph, Brevo, Paystack.
+Independent Next.js App Router client, FastAPI service, PostgreSQL, Redis, Celery worker and one beat scheduler. No shared identity, database or API dependency on any other product. The browser uses relative paths and HttpOnly cookie sessions. Compose exposes development web and API on loopback 3001 and 8001. Production templates use a single Caddy origin. See RELEASE_STATUS.md before activation.
 
-## Implementation status (audited 2026-11-24)
-- Frontend: Next.js 16.4 / React 19 / Tailwind 3. No shadcn/ui components are present.
-- Backend: FastAPI + SQLAlchemy 2. Schema managed by Alembic (`apps/api/migrations`, head `0002`).
-- Database: PostgreSQL 15 (plain image; pgvector is **not** installed or used). Knowledge retrieval concatenates all workspace documents; there is no embedding search.
-- Workers: a Celery worker connects to Redis but **has no tasks**. Follow-ups are stored but never executed. There is no `workers/communications` directory.
-- AI: `mock` and `nvidia` only (`apps/api/services/ai_provider.py`). Grok and OpenRouter are disabled placeholders with no adapter code.
-- Integrations: **none implemented.** WhatsApp, Gmail, Microsoft Graph, Brevo and Paystack have no code. Inbound messages come from the in-app simulator. Outbound goes through `services/outbound.py`, which only blocks or mock-logs.
+## Record boundaries
+Workspace membership is checked on protected routes. The public sample replays fixed synthetic actions through the deal reducer without writing a tenant record. Deals store the current snapshot and append a separate event on each user action. A contact can have multiple deals. Approved revisions do not establish delivery. External quote evidence advances a manual deal. Confirmed wins set booked value and payment entries affect only collections. Negative reversals retain the original entry.
+
+The inbox simulator uses null phone identifiers. Live intake uses a verified phone and account pair and distinct provider IDs. Signed callbacks enter encrypted storage. The worker processes development WhatsApp receipts and quarantines unrouteable events. Staff text uses a unique message intent and a dispatching state. A crash or uncertain provider outcome requires reconciliation. Production transport is locked. No templates, automatic outreach or production model traffic are enabled.
+
+Published text is selected with PostgreSQL full-text ranking or a SQLite test fallback. Model proposals are separate from confirmed deal details. NVIDIA is the only external model adapter. Mock mode is for development. Test checkout verification records status without modifying entitlement. Reporting distinguishes manual records from provider events. See ACCEPTANCE.md for remaining work.

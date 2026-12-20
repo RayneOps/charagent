@@ -152,7 +152,7 @@ export function OnboardingView({ mode, workspace, profile, ai, onCreated, onSave
             {mode === 'edit' ? (
               <Button variant="secondary" size="sm" onClick={e => submit(e as any, true)} disabled={busy || !!readOnly || !form.business_name.trim()}>Save &amp; Exit</Button>
             ) : (
-              <Button variant="ghost" size="sm" icon={<LogOut className="h-4 w-4" />} onClick={() => { localStorage.removeItem('token'); window.location.href = '/login' }}>Sign out</Button>
+              <Button variant="ghost" size="sm" icon={<LogOut className="h-4 w-4" />} onClick={async () => { await api('/api/auth/logout',{method:'POST'}); localStorage.removeItem('token'); window.location.href = '/login' }}>Sign out</Button>
             )}
           </div>
         </div>

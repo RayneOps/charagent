@@ -3,8 +3,8 @@ from datetime import datetime, timedelta
 from typing import Optional
 
 from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
-from jose import JWTError, jwt
+
+
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
 
@@ -15,7 +15,6 @@ from models import User
 # argon2 is the installed backend (passlib[argon2]); the previous "bcrypt" scheme had no
 # backend declared in requirements.txt.
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/login")
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
@@ -30,28 +29,56 @@ def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 
 
-def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
-    to_encode = data.copy()
-    expire = datetime.utcnow() + (expires_delta or timedelta(hours=settings.ACCESS_TOKEN_HOURS))
-    to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, settings.APP_SECRET_KEY, algorithm="HS256")
+import hashlib
+import secrets
+from fastapi import Request, Response
+from models import LoginSession
 
 
-def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:
-    credentials_exception = HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Could not validate credentials",
-        headers={"WWW-Authenticate": "Bearer"},
+def digest(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def issue(user, response: Response, db):
+    raw = secrets.token_urlsafe(40)
+    ttl = settings.SESSION_TTL_MINUTES * 60
+    db.add(
+        LoginSession(
+            digest=digest(raw),
+            user_id=user.id,
+            expires=datetime.utcnow() + timedelta(seconds=ttl),
+        )
     )
-    try:
-        payload = jwt.decode(token, settings.APP_SECRET_KEY, algorithms=["HS256"])
-        user_id_str = payload.get("sub")
-        if user_id_str is None:
-            raise credentials_exception
-        user_id = uuid.UUID(user_id_str)
-    except (JWTError, ValueError):
-        raise credentials_exception
-    user = db.query(User).filter(User.id == user_id).first()
-    if user is None or not user.is_active:
-        raise credentials_exception
+    db.commit()
+    response.set_cookie(
+        "ca_session",
+        raw,
+        max_age=ttl,
+        httponly=True,
+        secure=settings.is_production,
+        samesite="strict",
+        path="/",
+    )
+    response.headers["Cache-Control"] = "no-store"
+    if settings.APP_ENV == "test":
+        return {"access_token": raw, "token_type": "bearer"}
+    return {"authenticated": True}
+
+
+def current_session(request: Request, db: Session = Depends(get_db)):
+    raw = request.cookies.get("ca_session", "")
+    if settings.APP_ENV == "test":
+        raw = request.headers.get("authorization", "").removeprefix("Bearer ")
+    row = db.get(LoginSession, digest(raw))
+    if not row or row.expires <= datetime.utcnow():
+        raise HTTPException(401, "Please sign in again")
+    return row
+
+
+def get_current_user(
+    session=Depends(current_session), db: Session = Depends(get_db)
+) -> User:
+    user = db.get(User, session.user_id)
+    if not user or not user.is_active or not user.is_verified:
+        raise HTTPException(401, "Active verified account required")
     return user

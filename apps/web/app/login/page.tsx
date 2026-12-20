@@ -20,8 +20,8 @@ export default function LoginPage() {
     setError('')
     setBusy(true)
     try {
-      const data = await api<{ access_token: string }>('/api/auth/login', { method: 'POST', json: { email, password } })
-      localStorage.setItem('token', data.access_token)
+      await api('/api/auth/login', { method: 'POST', json: { email, password } })
+      localStorage.removeItem('token')
       router.push('/dashboard')
     } catch (err: any) {
       setError(err.message)
@@ -42,6 +42,7 @@ export default function LoginPage() {
         <Input id="password" label="Password" type="password" autoComplete="current-password" iconLeft={<KeyRound />} value={password} onChange={e => setPassword(e.target.value)} required />
         <Button type="submit" size="lg" loading={busy} className="w-full">Sign In</Button>
       </form>
+      <Link href="/account" className="underline">Recover account</Link>
     </AuthShell>
   )
 }

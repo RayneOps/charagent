@@ -17,6 +17,17 @@ export default function KnowledgePage() {
   const [open, setOpen] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [editing,edit]=useState<KnowledgeDoc|null>(null)
+  async function revise(d:KnowledgeDoc,next:KnowledgeDoc|null){
+    setError('')
+    if(!next&&!confirm('Delete this document?'))return
+    try{
+      const path='/api/knowledge/'+workspace.id+'/'+d.id
+      if(next)await api(path,{method:'PUT',json:next})
+      else await api(path+'?version='+d.version,{method:'DELETE'})
+      edit(null);await load()
+    }catch(err:any){setError(err.message)}
+  }
   const [added, setAdded] = useState('')
 
   const load = useCallback(() => api<KnowledgeDoc[]>(`/api/knowledge/${workspace.id}`).then(setDocs), [workspace.id])
@@ -28,6 +39,10 @@ export default function KnowledgePage() {
     setAdded('')
     setBusy(true)
     try {
+      if(editing){
+        await revise(editing,{...editing,title,content,published:true})
+        return
+      }
       await api(`/api/knowledge/${workspace.id}`, { method: 'POST', json: { title, content } })
       setAdded(title)
       setTitle('')
@@ -69,7 +84,8 @@ export default function KnowledgePage() {
                   placeholder={'Residential 5kW system: NGN 4,500,000 installed.\nWe install Monday to Saturday, 8am–5pm.\n5-year warranty on inverters.'}
                   hint="Be specific. Anything not written here, the assistant will not claim." />
                 {added && <Notice tone="success">“{added}” added. New drafts will use it immediately.</Notice>}
-                <Button type="submit" loading={busy} icon={<Plus className="h-4 w-4" />}>Add document</Button>
+                <Button type="submit" loading={busy} icon={<Plus className="h-4 w-4" />}>{editing?'Publish changes':'Add document'}</Button>
+                {editing&&<><p>Previous version · {editing.title}</p><p>{editing.content}</p><Button type="button" onClick={()=>{edit(null);setTitle('');setContent('')}}>Cancel edit</Button></>}
               </form>
             )}
           </Card>
@@ -78,7 +94,7 @@ export default function KnowledgePage() {
               <FileUp className="mt-0.5 h-5 w-5 shrink-0 text-on-surface-variant" />
               <div>
                 <p className="flex items-center gap-2 font-label-lg text-label-lg font-semibold">File upload & URL import <Badge variant="draft" size="sm">Not available</Badge></p>
-                <p className="mt-1 text-body-sm text-on-surface-variant">PDF/DOCX upload, website extraction, editing and deleting documents are not supported by the API yet.</p>
+                <p className="mt-1 text-body-sm text-on-surface-variant">Only published text is available for drafts. Review legacy documents before publishing.</p>
               </div>
             </div>
           </Card>
@@ -103,18 +119,19 @@ export default function KnowledgePage() {
                         <FileText className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                         <span className="min-w-0">
                           <span className="block truncate font-label-lg text-label-lg font-semibold">{d.title}</span>
-                          <span className="block text-body-sm text-on-surface-variant">{d.content.length.toLocaleString()} chars · added {timeAgo(d.created_at)}</span>
+                          <span className="block text-body-sm text-on-surface-variant">{d.published?"Published":"Archived"} · v{d.version} · {d.content.length.toLocaleString()} chars · added {timeAgo(d.created_at)}</span>
                         </span>
                       </span>
                       <span className="shrink-0 text-body-sm text-primary">{expanded ? 'Hide' : 'View'}</span>
                     </button>
                     <p className={expanded ? 'mt-3 whitespace-pre-wrap text-body-md text-on-surface' : 'mt-2 line-clamp-2 text-body-sm text-on-surface-variant'}>{d.content}</p>
-                    {expanded && (
+                    {expanded && admin && (
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/40 pt-3">
                         <span className="text-body-sm text-on-surface-variant">Added {formatDateTime(d.created_at)}</span>
                         <div className="flex gap-2">
-                          <Button size="sm" variant="secondary" disabled title="Editing is not supported by the API yet">Edit</Button>
-                          <Button size="sm" variant="danger" disabled title="Deleting is not supported by the API yet">Delete</Button>
+                          <Button size="sm" variant="secondary" onClick={()=>{edit(d);setTitle(d.title);setContent(d.content);window.scrollTo(0,0)}}>Edit</Button>
+                          <Button size="sm" onClick={()=>revise(d,{...d,published:!d.published})}>{d.published?'Archive':'Publish'}</Button>
+                          <Button size="sm" variant="danger" onClick={()=>revise(d,null)}>Delete</Button>
                         </div>
                       </div>
                     )}

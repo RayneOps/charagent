@@ -62,12 +62,11 @@ export default function SettingsPage() {
         breadcrumb={[{ label: 'Workspace', href: '/dashboard' }, { label: 'Settings & team management' }]}
         title="Workspace Settings"
         subtitle="Manage your business profile, team access, role permissions and AI configuration."
-        actions={<Button disabled icon={<UserPlus className="h-4 w-4" />} title="Team invitations are not available yet">Invite team member</Button>}
       />
 
       <Tabs activeTab={tab} onChange={setTab} tabs={[
         { key: 'general', label: 'General', icon: <Building2 /> },
-        { key: 'team', label: 'Team members', icon: <Users />, badge: 1 },
+        { key: 'team', label: 'Team members', icon: <Users /> },
         { key: 'roles', label: 'Roles & permissions', icon: <ShieldCheck /> },
         { key: 'ai', label: 'AI config', icon: <Bot /> },
       ]} />
@@ -115,32 +114,7 @@ export default function SettingsPage() {
         </Card>
       )}
 
-      {tab === 'team' && (
-        <Card>
-          <CardHeader icon={<Users />} title="Workspace operators" subtitle="People who can review conversations and drafts in this workspace." />
-          <div className="overflow-x-auto rounded-lg ring-1 ring-outline-variant/40">
-            <table className="table min-w-[560px]">
-              <thead><tr><th>Operator</th><th>Workspace role</th><th>Access</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <span className="flex items-center gap-3">
-                      <Avatar name={me?.full_name || me?.email} size="sm" />
-                      <span><span className="block font-semibold">{me?.full_name || me?.email} <Badge variant="primary" size="sm">You</Badge></span><span className="text-on-surface-variant">{me?.email}</span></span>
-                    </span>
-                  </td>
-                  <td><Badge variant="secondary" size="sm">{ROLE_LABEL[role ?? ''] ?? role}</Badge></td>
-                  <td className="text-on-surface-variant">All channels (simulated)</td>
-                  <td><Badge variant="ready" size="sm" dot>Active</Badge></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <Notice tone="unavailable" className="mt-space-md" title="Inviting and listing teammates is not available yet">
-            The API supports owner, admin, agent and viewer roles, but has no endpoints to invite members or list the team. Two-factor authentication is not implemented.
-          </Notice>
-        </Card>
-      )}
+      {tab === 'team' && (admin ? <Team key={workspace.id} path={'/api/team/'+workspace.id} owner={role==='OWNER'}/> : <p>Ask an administrator to manage team members.</p>)}
 
       {tab === 'roles' && (
         <Card>
@@ -177,7 +151,6 @@ export default function SettingsPage() {
             <KeyValue label="Provider" value={ai?.provider ?? '—'} />
             <KeyValue label="Configuration" value={ai ? (ai.configured ? 'Complete' : `Problems: ${ai.problems.join('; ')}`) : '—'} />
             <KeyValue label="Dispatch mode" value={profile?.autonomy_level === 'auto' ? 'Supervised' : 'Draft only'} />
-            <KeyValue label="Disabled providers" value="Grok, OpenRouter" />
             <p className="mt-3 text-body-sm text-on-surface-variant">The provider, model and API key are set on the server (environment), never in the browser.</p>
           </Card>
           <Card>
@@ -204,4 +177,26 @@ export default function SettingsPage() {
       </Card>
     </div>
   )
+}
+
+function Team({path,owner}:{path:string,owner:boolean}){
+ const [people,set]=useState<{email:string,id:string,role:string}[]>([])
+ const [status,report]=useState('')
+ const roles=owner?['AGENT','VIEWER','ADMIN']:['AGENT','VIEWER']
+ async function load(){try{set(await api(path))}catch(e:any){report(e.message)}}
+ useEffect(()=>{load()},[path])
+ async function change(method:string,id:string,json?:unknown){
+  try{await api(path+id,{method,json}); report(method==='POST'?'Invitation sent. It expires in 30 minutes.':'Membership updated.');await load()}
+  catch(e:any){report(e.message)}
+ }
+ return <div className="ca-panel space-y-4">
+ <h2 className="text-xl font-bold">Team members</h2>
+ <p role="status">{status}</p>
+ {people.map(p=><div key={p.id} className="border-b py-3">{p.email} · {p.role}
+ {roles.includes(p.role)&&<><select aria-label={'Role for '+p.email} value={p.role} onChange={e=>change('PUT','/'+p.id,{role:e.target.value})}>{roles.map(r=><option key={r}>{r}</option>)}</select>
+ <button onClick={()=>{if(confirm('Remove '+p.email+'?'))change('DELETE','/'+p.id)}}>Remove member</button></>}</div>)}
+ <form onSubmit={e=>{e.preventDefault();change('POST','',Object.fromEntries(new FormData(e.currentTarget)))}}>
+ <label>Email<input type="email" name="email" required/></label>
+ <label>Role<select name="role">{roles.map(r=><option key={r}>{r}</option>)}</select></label>
+ <button className="ca-action">Invite member</button></form></div>
 }

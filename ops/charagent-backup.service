@@ -1,0 +1,8 @@
+[Unit]
+Description=CharAgent encrypted backup
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/charagent
+EnvironmentFile=/etc/charagent/backup.env
+ExecStart=/bin/bash ops/backup.sh backup
+ExecStartPost=/bin/bash ops/backup.sh age

@@ -25,7 +25,7 @@ export default function DashboardOverview() {
   const { workspace, ai, profile, outboundMode } = useWorkspace()
   const [data, setData] = useState<Data | null>(null)
   const [error, setError] = useState('')
-  const [range, setRange] = useState<7 | 30>(7)
+
 
   useEffect(() => {
     const id = workspace.id
@@ -39,28 +39,6 @@ export default function DashboardOverview() {
     ]).then(([convs, pending, billing, followups, docs]) => setData({ convs, pending, billing, followups, docs }))
       .catch(err => setError(err.message))
   }, [workspace.id])
-
-  const chart = useMemo(() => {
-    if (!data) return null
-    const today = new Date()
-    const days = Array.from({ length: range }, (_, i) => {
-      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (range - 1 - i))
-      return { key: dayKey(d), label: range === 7 ? d.toLocaleDateString(undefined, { weekday: 'short' }) : String(d.getDate()), date: d, wa: 0, email: 0 }
-    })
-    const index = new Map(days.map(d => [d.key, d]))
-    for (const c of data.convs) {
-      const d = parseDate(c.updated_at)
-      const bucket = d && index.get(dayKey(d))
-      if (bucket) c.channel === 'EMAIL' ? bucket.email++ : bucket.wa++
-    }
-    const total = days.reduce((s, d) => s + d.wa + d.email, 0)
-    const wa = days.reduce((s, d) => s + d.wa, 0)
-    const max = Math.max(1, ...days.map(d => d.wa + d.email))
-    const busiest = days.reduce((a, b) => (b.wa + b.email > a.wa + a.email ? b : a), days[0])
-    return { days, total, wa, max, busiest }
-  }, [data, range])
-
-  if (error) return <Notice tone="error" title="Could not load the overview">{error}</Notice>
 
   const convs = data?.convs ?? []
   const escalations = convs.filter(c => c.status === 'HUMAN_HANDLING')
@@ -107,6 +85,7 @@ export default function DashboardOverview() {
         <span className="flex items-center gap-1.5 text-on-surface-variant"><ShieldAlert className="h-4 w-4" /> Outbound delivery: {outboundMode === 'mock' ? 'mock log only' : 'disabled'}</span>
       </div>
 
+      <Queues key={workspace.id} id={workspace.id}/>
       <PageHeader
         eyebrow={<><MessagesSquare className="h-3.5 w-3.5" /> Communications overview</>}
         title="Your business, at a glance."
@@ -153,56 +132,13 @@ export default function DashboardOverview() {
             )}
           </Card>
 
-          <Card>
-            <CardHeader title="Conversation activity" subtitle="Conversations by day of last activity, split by channel."
-              actions={
-                <div className="segmented" role="tablist">
-                  {([7, 30] as const).map(r => (
-                    <button key={r} type="button" role="tab" aria-selected={range === r} onClick={() => setRange(r)} className={cn('segment', range === r && 'segment-active')}>{r} Days</button>
-                  ))}
-                </div>
-              } />
-            <div className="mb-3 flex gap-4 text-body-sm text-on-surface-variant">
-              <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-secondary" /> WhatsApp</span>
-              <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-primary-container" /> Email</span>
-            </div>
-            {chart && chart.total === 0 ? (
-              <EmptyState icon={<MessagesSquare />} title="No activity in this period" description="Simulate an inbound message from the inbox to see activity here."
-                action={<Button size="sm" href="/dashboard/inbox">Go to inbox</Button>} />
-            ) : (
-              <div className="rounded-xl bg-surface-container-low p-space-md">
-                <div className="flex h-48 items-end gap-1.5 sm:gap-3" aria-label="Conversation activity chart">
-                  {chart?.days.map(d => {
-                    const t = d.wa + d.email
-                    return (
-                      <div key={d.key} className="group relative flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-                        {t > 0 && <span className="text-label-sm text-on-surface-variant opacity-0 transition-opacity group-hover:opacity-100">{t}</span>}
-                        <div className="flex w-full max-w-[44px] flex-col overflow-hidden rounded-t-md" style={{ height: `${(t / (chart?.max || 1)) * 80}%` }}
-                          title={`${d.date.toLocaleDateString()}: ${d.wa} WhatsApp, ${d.email} email`}>
-                          <div className="bg-primary-container" style={{ flex: d.email }} />
-                          <div className="bg-secondary" style={{ flex: d.wa }} />
-                        </div>
-                        <span className={cn('text-label-sm', range === 30 && 'hidden sm:block')}>{d.label}</span>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            )}
-            {chart && chart.total > 0 && (
-              <div className="mt-space-md grid gap-2 sm:grid-cols-3">
-                <div className="tile"><p className="kicker">Channel mix</p><p className="font-label-lg text-label-lg font-semibold">{pct(chart.wa, chart.total)}% WhatsApp</p></div>
-                <div className="tile"><p className="kicker">Busiest day</p><p className="font-label-lg text-label-lg font-semibold">{chart.busiest.date.toLocaleDateString(undefined, { weekday: 'long' })}</p></div>
-                <div className="tile"><p className="kicker">In period</p><p className="font-label-lg text-label-lg font-semibold">{chart.total} conversation{chart.total === 1 ? '' : 's'}</p></div>
-              </div>
-            )}
-          </Card>
+
 
           <Card>
             <CardHeader icon={<MessagesSquare />} title="Recent conversations"
               actions={<Link href="/dashboard/inbox" className="flex items-center gap-1 font-label-md text-label-md text-primary">View all ({convs.length}) <ArrowRight className="h-3.5 w-3.5" /></Link>} />
             {data && convs.length === 0 ? (
-              <EmptyState title="No conversations yet" description="Inbound WhatsApp and email messages will appear here. For now, use the inbox simulator." />
+              <EmptyState title="No conversations yet" description="Try a synthetic enquiry from the inbox simulator." />
             ) : (
               <div className="space-y-2">
                 {convs.slice(0, 5).map(c => (
@@ -305,4 +241,30 @@ export default function DashboardOverview() {
       </Card>
     </div>
   )
+}
+
+function Queues({id}:{id:string}){
+ const [rows,set]=useState<{stage:string,waiting:boolean,reminder:string|null,paused:boolean,booked:number,collected:number,first_quote?:string}[]>([])
+ const [error,warn]=useState('')
+ const [start,from]=useState('')
+ const [end,to]=useState('')
+ useEffect(()=>{api('/api/sales/'+id).then(set).catch(e=>warn(e.message))},[id])
+ const day=(iso:string)=>new Date(iso).toLocaleDateString('sv-SE',{timeZone:'Africa/Lagos'})
+ const today=day(new Date().toISOString())
+ const queues={'Waiting for us':rows.filter(r=>r.waiting),'Ready to quote':rows.filter(r=>r.stage==='Ready to quote'),'Follow up today':rows.filter(r=>r.reminder&&day(r.reminder)===today),'Needs a human':rows.filter(r=>r.paused&&r.waiting),'Overdue':rows.filter(r=>r.reminder&&Date.parse(r.reminder)<Date.now())}
+ const cohort=rows.filter(r=>r.first_quote&&(!start||day(r.first_quote)>=start)&&(!end||day(r.first_quote)<=end))
+ const wins=cohort.filter(x=>x.stage==='Won')
+ const total=(key:'booked'|'collected')=>'₦'+(cohort.reduce((n,x)=>n+x[key],0)/100).toLocaleString('en-NG')
+ return <section className="space-y-4"><h1 className="text-3xl font-bold">Sales today</h1>
+ {error?<p role="alert">{error}</p>:<>
+ <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">{Object.entries(queues).map(([name,items])=><Link className="ca-panel" key={name} href={'/dashboard/deals?queue='+encodeURIComponent(name)}>{name}<strong className="block text-3xl text-primary">{items.length}</strong></Link>)}</div>
+ <details className="ca-panel"><summary>External quotes · Manual records</summary>
+ <div className="grid gap-4 py-4 sm:grid-cols-2"><label>First quote from<input type="date" onChange={e=>from(e.target.value)}/></label><label>Through<input type="date" onChange={e=>to(e.target.value)}/></label></div>
+ <table className="w-full text-left"><caption>First quote cohort in Lagos, observed {today}</caption><tbody>
+ <tr><th title="Distinct deals with a recorded external quote">Quoted deals</th><td>{cohort.length}</td></tr>
+ <tr><th title="Confirmed wins divided by distinct quoted deals">Won</th><td>{wins.length} ({cohort.length?Math.round(100*wins.length/cohort.length)+'%':'—'})</td></tr>
+ <tr><th title="Accepted revision on each confirmed win">Booked</th><td>{total('booked')}</td></tr>
+ <tr><th title="Payments less reversals">Net collected</th><td>{total('collected')}</td></tr>
+ </tbody></table><p>First response median unavailable until outbound sent events are verified.</p></details></>}
+ </section>
 }

@@ -1,7 +1,4 @@
-// Browser-side API client. NEXT_PUBLIC_API_URL is inlined at build time; it must be the
-// host-reachable API address (http://localhost:8001 in the local Docker stack).
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001').replace(/\/$/, '')
-
+export const API_URL = ''
 export class ApiError extends Error {
   status: number
   provider?: string
@@ -12,14 +9,9 @@ export class ApiError extends Error {
   }
 }
 
-export function getToken(): string | null {
-  return typeof window === 'undefined' ? null : localStorage.getItem('token')
-}
-
 export async function api<T = any>(path: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
   const headers: Record<string, string> = { ...(init.headers as Record<string, string>) }
-  const token = getToken()
-  if (token) headers['Authorization'] = `Bearer ${token}`
+  headers['X-CharAgent'] = '1'
   let body = init.body
   if (init.json !== undefined) {
     headers['Content-Type'] = 'application/json'
@@ -78,6 +70,9 @@ export type Profile = {
 }
 
 export type Conversation = {
+  version:number
+  live:boolean
+  details:{paused?:boolean,unread?:boolean,tags?:string[],notes?:string[],assignee?:string}
   id: string
   customer_identifier: string
   customer_name: string | null
@@ -88,6 +83,8 @@ export type Conversation = {
 }
 
 export type Message = {
+  proposal?:{evidence:Record<string,string>,missing:string[],risks:string[],escalation:string|null}
+  sources?: {id:string,version:number,title:string}[]
   id: string
   conversation_id: string
   sender_type: 'customer' | 'ai' | 'human'
@@ -104,7 +101,7 @@ export type Message = {
   channel?: string
 }
 
-export type KnowledgeDoc = { id: string; title: string; content: string; file_type: string; created_at: string }
+export type KnowledgeDoc = { published:boolean; version:number; id: string; title: string; content: string; file_type: string; created_at: string }
 
 export type FollowUp = { id: string; customer: string; channel: string; purpose: string; scheduled_for: string; status: string }
 

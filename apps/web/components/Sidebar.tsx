@@ -30,6 +30,7 @@ export function Sidebar({ workspaces = [], currentWorkspaceId, onWorkspaceChange
     {
       items: [
         { name: 'Overview', href: '/dashboard', icon: <LayoutGrid /> },
+        { name: 'Deals', href: '/dashboard/deals', icon: <LayoutGrid /> },
         { name: 'Inbox', href: '/dashboard/inbox', icon: <Inbox />, badge: pendingApprovals ? pendingApprovals : undefined },
         { name: 'AI Employee', href: '/dashboard/ai', icon: <Bot />, badge: aiLive === undefined ? undefined : aiLive ? 'Live' : 'Mock' },
         { name: 'Business Knowledge', href: '/dashboard/knowledge', icon: <BookOpen /> },

@@ -21,18 +21,19 @@ function DeliveryBadge({ status }: { status: string }) {
     case 'blocked_outbound_disabled': return <Badge variant="draft" icon={<Lock />}>Approved · NOT sent (outbound disabled)</Badge>
     case 'mock_sent': return <Badge variant="mock" dot>Approved · mock send only</Badge>
     case 'rejected': return <Badge variant="error" icon={<Ban />}>Rejected · never sent</Badge>
-    default: return null
+    default: return <Badge variant="neutral">{status}</Badge>
   }
 }
 
 function Bubble({ m }: { m: Message }) {
+  if(m.sender_type==='human')return <div className="bubble-ai whitespace-pre-wrap">{m.content}<p>Staff reply · {m.delivery_status}</p></div>
   if (m.sender_type === 'customer') {
     return (
       <div className="flex max-w-[85%] gap-2">
         <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-600"><User className="h-4 w-4" /></span>
         <div>
           <div className="bubble-customer whitespace-pre-wrap text-body-md">{m.content}</div>
-          <p className="mt-1 text-body-sm text-on-surface-variant">Customer · simulated inbound · {timeAgo(m.created_at)}</p>
+          <p className="mt-1 text-body-sm text-on-surface-variant">Customer · {m.delivery_status==='received'?'WhatsApp':'simulated inbound'} · {timeAgo(m.created_at)}</p>
         </div>
       </div>
     )
@@ -47,7 +48,8 @@ function Bubble({ m }: { m: Message }) {
           <DeliveryBadge status={m.delivery_status} />
         </div>
         <p className="mt-1 text-right font-code-sm text-code-sm text-on-surface-variant">
-          {m.ai_provider ?? '?'} · {m.ai_model ?? '?'} · {timeAgo(m.created_at)}
+          {m.proposal&&<span className="block">Suggested details · {Object.entries(m.proposal.evidence).map(([field,value])=>field+' “'+value+'”').join(', ')} · Missing {m.proposal.missing.join(', ')} · {m.proposal.escalation}</span>}
+          {m.sources?.map(s=><span className="block" key={s.id}>Context · {s.title} v{s.version}</span>)}{m.ai_provider ?? '?'} · {m.ai_model ?? '?'} · {timeAgo(m.created_at)}
         </p>
       </div>
     </div>
@@ -236,10 +238,7 @@ export default function InboxPage() {
                 </div>
               )}
 
-              <div className="flex items-center gap-2 border-t border-outline-variant/40 p-space-md">
-                <input className="input" disabled placeholder="Manual replies are not available — no channel is connected" aria-label="Manual reply (unavailable)" />
-                <Button disabled icon={<Send className="h-4 w-4" />}>Send</Button>
-              </div>
+              {writable&&<ThreadTools key={conv.id} conv={conv} onChange={()=>refresh()} base={base}/>}
             </>
           )}
         </Card>
@@ -266,4 +265,33 @@ export default function InboxPage() {
       </Modal>
     </div>
   )
+}
+
+function ThreadTools({conv,base,onChange}:{conv:Conversation,base:string,onChange:()=>Promise<void>}){
+ const [text,set]=useState('')
+ const [issue,warn]=useState('')
+ const [busy,wait]=useState(false)
+ async function save(action:string,value=''){
+  wait(true);warn('')
+  try{
+   await api(base+'/conversations/'+conv.id+'/action',{method:'POST',json:{action,version:conv.version,text:value}})
+   if(action==='manual')set('')
+   await onChange()
+  }catch(e:any){warn(e.message)}finally{wait(false)}
+ }
+ return <fieldset disabled={busy} className="sticky bottom-0 space-y-3 border-t bg-white p-4">
+ <details><summary>Thread controls · {conv.details.paused?'Paused':'Review required'}</summary>
+ <div className="my-3 flex flex-wrap gap-3">
+ <button onClick={()=>save(conv.details.paused?'resume':'pause')}>{conv.details.paused?'Resume':'Take over'}</button>
+ <button onClick={()=>save('read')}>Mark read</button>
+ <button onClick={()=>{const s=prompt('Private note');if(s)save('note',s)}}>Add private note</button>
+ <button onClick={()=>{const s=prompt('Tags separated by commas');if(s!==null)save('tags',s)}}>Edit tags</button>
+ </div>
+ <p>{conv.details.tags?.join(' · ')}</p>
+ {conv.details.notes?.map((note,i)=><p key={i}>Private · {note}</p>)}
+ </details>
+ {issue&&<p role="alert">{issue}</p>}
+ {conv.live?<><textarea className="input" aria-label="Manual reply" value={text} onChange={e=>set(e.target.value)}/>
+ <button className="ca-action" disabled={!text.trim()} onClick={()=>save('manual',text)}>Queue staff reply</button></>:<p>Simulation only · No live recipient</p>}
+ </fieldset>
 }

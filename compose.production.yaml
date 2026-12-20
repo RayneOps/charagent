@@ -1,0 +1,132 @@
+x-core: &core
+  APP_ENV: "production"
+  DEFAULT_TIMEZONE: "${DEFAULT_TIMEZONE:-Africa/Lagos}"
+  POSTGRES_HOST: "${POSTGRES_HOST:-db}"
+  POSTGRES_PORT: "${POSTGRES_PORT:-5432}"
+  POSTGRES_DB: "${POSTGRES_DB:-charagent}"
+  POSTGRES_USER: "${POSTGRES_USER:-charagent}"
+  POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+  REDIS_HOST: "${REDIS_HOST:-redis}"
+  REDIS_PORT: "${REDIS_PORT:-6379}"
+  REDIS_PASSWORD: "${REDIS_PASSWORD:-}"
+  MESSAGE_RETENTION_DAYS: "${MESSAGE_RETENTION_DAYS:-90}"
+x-api-env: &api-env
+  <<: *core
+  APP_NAME: "${APP_NAME:-CharAgent}"
+  APP_URL: "${APP_URL:-http://localhost:3001}"
+  LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+  SESSION_SECRET: "${SESSION_SECRET:-}"
+  SESSION_TTL_MINUTES: "${SESSION_TTL_MINUTES:-720}"
+  CHANNEL_KEY_ID: "${CHANNEL_KEY_ID:-1}"
+  CHANNEL_ENCRYPTION_KEY: "${CHANNEL_ENCRYPTION_KEY:-}"
+  AI_ENABLED: "${AI_ENABLED:-false}"
+  AI_PROVIDER: "${AI_PROVIDER:-nvidia}"
+  NVIDIA_API_KEY: "${NVIDIA_API_KEY:-}"
+  NVIDIA_BASE_URL: "${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}"
+  NVIDIA_MODEL: "${NVIDIA_MODEL:-meta/llama-3.3-70b-instruct}"
+  NVIDIA_TIMEOUT_SECONDS: "${NVIDIA_TIMEOUT_SECONDS:-25}"
+  NVIDIA_MAX_TOKENS: "${NVIDIA_MAX_TOKENS:-600}"
+  NVIDIA_TEMPERATURE: "${NVIDIA_TEMPERATURE:-0.2}"
+  NVIDIA_MAX_INPUT_TOKENS: "${NVIDIA_MAX_INPUT_TOKENS:-6000}"
+  NVIDIA_MAX_CONCURRENCY: "${NVIDIA_MAX_CONCURRENCY:-3}"
+  NVIDIA_PRODUCTION_AUTHORIZED: "${NVIDIA_PRODUCTION_AUTHORIZED:-false}"
+  WHATSAPP_ENABLED: "${WHATSAPP_ENABLED:-false}"
+  OUTBOUND_ENABLED: "${OUTBOUND_ENABLED:-false}"
+  AUTO_REPLY_ENABLED: "${AUTO_REPLY_ENABLED:-false}"
+  META_APP_ID: "${META_APP_ID:-}"
+  META_APP_SECRET: "${META_APP_SECRET:-}"
+  META_GRAPH_VERSION: "v25.0"
+  META_WEBHOOK_VERIFY_TOKEN: "${META_WEBHOOK_VERIFY_TOKEN:-}"
+  META_EMBEDDED_SIGNUP_CONFIG_ID: "${META_EMBEDDED_SIGNUP_CONFIG_ID:-}"
+  META_REDIRECT_URI: "${META_REDIRECT_URI:-}"
+  BILLING_ENABLED: "${BILLING_ENABLED:-false}"
+  PAYSTACK_SECRET_KEY: "${PAYSTACK_SECRET_KEY:-}"
+  PAYSTACK_PLAN_CODE_BUSINESS: "${PAYSTACK_PLAN_CODE_BUSINESS:-}"
+  BUSINESS_MONTHLY_KOBO: "${BUSINESS_MONTHLY_KOBO:-2500000}"
+  BUSINESS_AI_REPLY_LIMIT: "${BUSINESS_AI_REPLY_LIMIT:-1500}"
+  BUSINESS_SEAT_LIMIT: "${BUSINESS_SEAT_LIMIT:-3}"
+  BILLING_GRACE_DAYS: "${BILLING_GRACE_DAYS:-3}"
+  MAIL_CATCHER_HOST: "${MAIL_CATCHER_HOST:-mailpit}"
+  MAIL_ENABLED: "${MAIL_ENABLED:-false}"
+  BREVO_API_KEY: "${BREVO_API_KEY:-}"
+  MAIL_FROM: "${MAIL_FROM:-}"
+  SUPPORT_EMAIL: "${SUPPORT_EMAIL:-}"
+  SENTRY_DSN: "${SENTRY_DSN:-}"
+  CHANNEL_PREVIOUS_KEYS_JSON: "${CHANNEL_PREVIOUS_KEYS_JSON:-}"
+name: charagent-production
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+x-python: &python
+  <<: *service
+  build: ./apps/api
+  environment: *core
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+services:
+  db:
+    <<: *service
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-charagent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-charagent}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+  redis:
+    <<: *service
+    image: redis:7-alpine
+    environment: {REDISCLI_AUTH: "${REDIS_PASSWORD}"}
+    command: ["sh","-c","exec redis-server --appendonly yes --requirepass \"$$REDISCLI_AUTH\""]
+    volumes: [queue:/data]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+  migrate:
+    build: ./apps/api
+    environment: *core
+    command: alembic upgrade head
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  api:
+    <<: *python
+    environment: *api-env
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"]
+  worker:
+    <<: *python
+    command: celery -A worker.celery_app worker --concurrency=2
+    healthcheck:
+      test: ["CMD-SHELL","celery -A worker.celery_app inspect ping -d celery@$$HOSTNAME --timeout=5 | grep pong"]
+    environment:
+      <<: *core
+      CHANNEL_KEY_ID: "${CHANNEL_KEY_ID:-1}"
+      CHANNEL_ENCRYPTION_KEY: "${CHANNEL_ENCRYPTION_KEY:-}"
+      CHANNEL_PREVIOUS_KEYS_JSON: "${CHANNEL_PREVIOUS_KEYS_JSON:-}"
+      META_GRAPH_VERSION: "v25.0"
+      WHATSAPP_ENABLED: "${WHATSAPP_ENABLED:-false}"
+      OUTBOUND_ENABLED: "false"
+  scheduler:
+    <<: *python
+    command: celery -A worker.celery_app beat -s /tmp/beat --pidfile=/tmp/beat.pid
+    healthcheck:
+      test: ["CMD-SHELL","kill -0 $$(cat /tmp/beat.pid)"]
+  web:
+    <<: *service
+    build: ./apps/web
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+  proxy:
+    <<: *service
+    image: caddy:2-alpine
+    ports: ["80:80","443:443"]
+    environment: {DOMAIN: "${DOMAIN}"}
+    volumes: ["./ops/Caddyfile:/etc/caddy/Caddyfile:ro","tls:/data"]
+volumes:
+  pg:
+  queue:
+  tls:

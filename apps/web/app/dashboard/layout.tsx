@@ -3,13 +3,14 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Loader2 } from 'lucide-react'
-import { api, getToken, type Health, type Me, type Message, type Profile, type Workspace } from '@/lib/api'
+import { api, type Health, type Me, type Message, type Profile, type Workspace } from '@/lib/api'
 import { Notice, Sidebar, TopNav } from '@/components'
 import { WorkspaceContext } from './workspace-context'
 import { OnboardingView } from './onboarding/onboarding-view'
 
 const TITLES: Record<string, string> = {
   '/dashboard': 'Overview',
+  '/dashboard/deals': 'Deals',
   '/dashboard/inbox': 'Inbox',
   '/dashboard/ai': 'AI Employee',
   '/dashboard/knowledge': 'Business Knowledge',
@@ -20,7 +21,8 @@ const TITLES: Record<string, string> = {
   '/dashboard/onboarding': 'Setup guide',
 }
 
-function signOut() {
+async function signOut() {
+  await api('/api/auth/logout', {method:'POST'})
   localStorage.removeItem('token')
   localStorage.removeItem('workspaceId')
   window.location.href = '/login'
@@ -53,10 +55,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, [router])
 
   useEffect(() => {
-    if (!getToken()) {
-      router.replace('/login')
-      return
-    }
     load()
   }, [load, router])
 

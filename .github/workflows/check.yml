@@ -1,0 +1,44 @@
+name: CharAgent checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: development
+      DATABASE_URL: sqlite:////tmp/charagent-browser.db
+      TEST_DATABASE_URL: sqlite:////tmp/charagent-unit.db
+      API_INTERNAL_URL: http://127.0.0.1:8001
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install -r apps/api/requirements.txt ruff
+      - run: ruff check --select E9,F63,F7,F82 apps/api
+      - run: python apps/api/setup_env.py --check
+      - run: docker compose --env-file .env.example config -q
+      - run: docker compose --env-file .env.example -f compose.production.yaml config -q
+      - working-directory: apps/api
+        run: |
+          python -m pytest -q
+          python check_upgrade.py
+      - working-directory: apps/web
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+          npx playwright install --with-deps chromium
+      - run: |
+          cd apps/api
+          python -c "import main; from database import Base,engine; Base.metadata.create_all(engine)"
+          python -m uvicorn main:app --port 8001 &
+          cd ../web
+          npm start -- -p 3001 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://localhost:3001/ > /dev/null
+          npm run test:e2e

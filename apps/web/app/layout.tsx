@@ -4,8 +4,8 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 
 export const metadata: Metadata = {
-  title: 'RayneOps Communications — AI business communications assistant',
-  description: 'Train an AI assistant on your business, prepare accurate customer replies, and manage WhatsApp and email conversations from one governed workspace.',
+  title: 'CharAgent by RayneOps',
+  description: 'Turn WhatsApp enquiries into bookings. You control prices and promises.',
 }
 
 export const viewport: Viewport = { themeColor: '#4648d4' }

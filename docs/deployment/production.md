@@ -1,15 +1,17 @@
-# Production Deployment Guide (Contabo Cloud VPS 4 - 4 vCPU, 8 GB RAM)
+# Staging and recovery
 
-## Prerequisites
-- Docker & Docker Compose installed on VPS.
-- Caddy configured as reverse proxy and TLS terminator.
-- Environment variables configured in `.env.production`.
+This is a blocked deployment template. Do not deploy the current branch publicly. The standalone compose.production.yaml is separate from development. It creates private PostgreSQL and Redis services, a one-shot migration, one worker service and one scheduler, API and web behind Caddy. Review the [Graph version schedule](https://developers.secure.facebook.com/docs/graph-api/changelog/versions) again before testing. The transport pins v25.0, reviewed 2026-12-20.
 
-## Startup Command
-docker compose -f compose.yaml -f compose.production.yaml up --build -d
+On a dedicated staging VPS, configure DOMAIN DNS A and only working AAAA records, HTTPS APP_URL and public TCP 80/443. Restrict SSH to operators. Deny direct database, Redis, worker and app ports. Mount restricted secrets outside the checkout. Test 4 vCPU and 8 GB as a starting point. Measure queue delays, disk, memory pressure, DB connections and response times before increasing concurrency. No capacity commitment.
 
-## Backup Procedure
-Automated nightly encrypted backup of PostgreSQL database:
-pg_dump -U postgres rayneops_db | gzip > /secure/backups/rayneops_db_$(date +%F).sql.gz
+After gates and operator approval, validate with docker compose --env-file /etc/charagent/app.env -f compose.production.yaml config -q. Use the same options for build, run --rm migrate, up -d and ps. Check /health and internal /health/ready. Monitor beat heartbeats, Redis celery queue length, oldest queued intent, unknown outcomes, rejected signatures and backup age. Alert if a scheduler heartbeat is absent for two cycles or a job waits five minutes. External alert routing is pending.
 
-> **Status (2026-11-24): not production-ready. Do not deploy.** `compose.production.yaml` does not exist. The web image only has a dev Dockerfile (`next dev`). The database name is `rayneops_chat_db`, not `rayneops_db`. No backup job is configured. See the audit report for blockers.
+Legacy volume names are separate. Do not attach a legacy data volume to a new major PostgreSQL version. Take an encrypted snapshot and rehearse a restore on staging. Upgrade via alembic upgrade head. Versions 0003–0008 preserve existing plans and legacy jobs, invalidate JWT access, archive old knowledge for review and keep old threads in simulation. On failure stop new writes, keep sends off, preserve evidence and restore the pre-upgrade snapshot to a fresh database. Use the matching prior app image. Do not downgrade populated tables or replay pending jobs. Verify tenant counts, unique mappings, consent, deletion requests and financial records before switching traffic.
+
+## Backup
+Install Docker Compose, Bash, Python 3.11 and restic on the host. Configure a dedicated encrypted off-site restic repository with restricted credentials in /etc/charagent/backup.env, mode 0600. Set BACKUP_REPOSITORY, BACKUP_PASSWORD, BACKUP_RETENTION_DAYS=14 and COMPOSE_ENV_FILES=/etc/charagent/app.env. Supply backend credentials only to the backup process. For S3 these are AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY. Initialize an empty dedicated repository once with restic init after exporting RESTIC_REPOSITORY and RESTIC_PASSWORD from the matching BACKUP variables. Escrow repository password, current and previous channel keys separately with access logging and a second custodian. No attachments are currently persisted.
+
+Install ops/charagent-backup.service and .timer under /etc/systemd/system with the checkout at /srv/charagent. Enable the timer only after a successful manual drill. Run bash ops/backup.sh backup, bash ops/backup.sh age and bash ops/backup.sh drill with the same restricted environment. The drill uses a new network-isolated container and stops it on exit. Alert externally on a nonzero exit or age above 26 hours. Test monthly. After any restore, keep outbound disabled, revoke sessions, reconcile opt-outs, deletion ledger, provider status and paid periods before restoring connectivity. Off-site encryption, escrow and tombstone reconciliation remain unverified.
+
+## Incidents
+For unexpected sends or tenant leakage, stop the worker and disable outbound, isolate affected access, preserve redacted event IDs, revoke provider credentials and start incident assessment with the privacy lead. For NVIDIA outages keep manual work available. For Meta outages do not resend uncertain requests. For Paystack failures hold grants for verification and maintain read/export access. Notify affected operators and review reporting obligations before recovery.
